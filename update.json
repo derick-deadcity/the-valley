@@ -1,7 +1,7 @@
 {
-  "version": 11,
-  "versionName": "11.0",
+  "version": 12,
+  "versionName": "12.0",
   "url": "index.html",
-  "sha256": "8db5a835dc91c0e5b7a3dfaa22cd1d2868f681c5130cdc59e9486b761c07e18b",
-  "notes": "The Valley versao 11: animacao Mabo Games toca primeiro ao abrir, depois a logo do jogo e o menu."
+  "sha256": "ce4dc9fb0c1d6c208397a6ec58dc9707d25903fa888df4878f9a84290bbe221f",
+  "notes": "The Valley versao 12: HUD limpo pequeno transparente, sem barra de equilibrio na tela, telas de capitulo/final sem corte, itens de uso unico compráveis e up de mochila."
 }

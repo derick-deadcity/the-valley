@@ -75,8 +75,8 @@
   .name-field input{display:block;width:100%;min-height:54px;background:rgba(8,16,22,.78);border:1.5px solid rgba(55,214,232,.65);color:#fff;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:24px;font-weight:600;letter-spacing:.06em;padding:8px 14px;outline:none;border-radius:0}
   .name-field input:focus{border-color:#37d6e8;box-shadow:0 0 0 3px rgba(55,214,232,.3)}
   .menu-hint{font-size:13px;color:#cfe0e2;margin:0 0 14px;text-shadow:0 1px 5px rgba(0,0,0,.75)}
-  .big-btn{display:block;width:100%;min-height:58px;background:#e8762c;border:none;color:#fff;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:25px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 24px rgba(232,118,44,.45)}
-  .big-btn:active{background:#c95f1d}
+  .big-btn{display:block;width:100%;min-height:58px;background:linear-gradient(160deg,#1783a8,#0d4f73);border:none;color:#fff;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:25px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 24px rgba(232,118,44,.45)}
+  .big-btn:active{background:linear-gradient(160deg,#1b9fc4,#12658c)}
   .ghost-btn{display:block;width:100%;min-height:46px;margin-top:9px;background:rgba(10,18,22,.55);border:1px solid rgba(255,255,255,.4);color:#fff;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:19px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
   #deliveredOverlay{align-items:center;justify-content:center;background:rgba(6,12,16,.45);backdrop-filter:blur(3px)}
   #deliveredOverlay .card{text-align:center;max-width:400px}
@@ -99,7 +99,7 @@
   #chapterOverlay h1{font-size:clamp(38px,8vw,58px)}
   #chapterCargo{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
   #chapterCargo span{background:rgba(55,214,232,.14);border:1px solid rgba(55,214,232,.45);color:#d8f4f8;padding:5px 11px;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-  .story-quote{border-left:3px solid #e8762c;padding-left:13px;font-style:italic;color:#ffe2b8!important}
+  .story-quote{border-left:3px solid #37d6e8;padding-left:13px;font-style:italic;color:#ffe2b8!important}
   body.chapter #joyBase,body.chapter #buttons,body.chapter #balance{display:none}
   #packBtn{display:none;width:auto;padding:0 13px;font-family:"Arial Narrow","Segoe UI",sans-serif;font-size:17px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
   body.playing #packBtn{display:block}
@@ -163,7 +163,7 @@
   #invWeightFill{height:100%;background:#37d6e8;width:0}
   .inv-actions{display:flex;gap:8px;margin-top:10px}
   .inv-actions button{flex:1;min-height:44px;background:rgba(10,18,22,.72);border:1px solid rgba(255,255,255,.4);color:#fff;font:700 16px "Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-  #packCloseBtn{background:#e8762c;border:none}
+  #packCloseBtn{background:linear-gradient(160deg,#1783a8,#0d4f73);border:1px solid rgba(143,227,242,.65)}
   .inv-char{position:relative;touch-action:none;cursor:grab}
   .inv-char:active{cursor:grabbing}
   .inv-attrs{position:absolute;top:8px;right:2px;width:168px;background:rgba(8,16,22,.66);border:1px solid rgba(255,255,255,.22);padding:10px 12px;pointer-events:none}
@@ -346,6 +346,76 @@
   .splash-hint{color:#ffffff}
   #errBox{background:#2a1218;border:1px solid rgba(255,122,114,.6);color:#ffffff}
 
+
+  /* ---------- v12: HUD limpo, pequeno e transparente ---------- */
+  #objective{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;min-width:0;max-width:250px;white-space:nowrap;padding:5px 9px 6px;background:rgba(10,24,38,.42);backdrop-filter:blur(5px);border:1px solid rgba(92,196,226,.28);border-left:2px solid rgba(55,214,232,.85);box-shadow:none}
+  #objective .obj-main{display:inline;font-size:15px;letter-spacing:.03em}
+  #objective .obj-dist{display:inline;margin-left:8px;font-size:12.5px}
+  #objective .meter{margin-top:3px}
+  #objective .meter .m-label{display:none}
+  #objective .meter .m-track{height:3px;margin-top:0;background:rgba(255,255,255,.22)}
+  #compass{top:calc(env(safe-area-inset-top,0px) + 8px);width:min(190px,30vw);opacity:.9}
+  #compass .c-track{height:14px;background:rgba(10,24,38,.38);border:1px solid rgba(92,196,226,.25);box-shadow:none}
+  #compassMark{top:0;font-size:11px;line-height:13px}
+  #compassMark .ic3d{width:11px;height:11px}
+  #compass .c-card{font-size:10px;margin-top:1px;letter-spacing:.24em}
+  #leanMini{position:relative;width:54px;height:3px;margin:3px auto 0;background:linear-gradient(90deg,rgba(229,72,77,.75),rgba(255,255,255,.35) 35% 65%,rgba(229,72,77,.75));border-radius:2px;opacity:.85}
+  #leanNeedle{position:absolute;top:-2px;left:50%;width:3px;height:7px;background:#fff;border-radius:2px;transform:translateX(-50%);box-shadow:0 0 5px rgba(0,0,0,.7)}
+  #topRight{top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;gap:5px}
+  .icon-btn{width:34px;min-height:34px;font-size:14px;background:rgba(10,24,38,.42);border:1px solid rgba(92,196,226,.30);box-shadow:none;backdrop-filter:blur(5px)}
+  .icon-btn .ic3d{width:17px;height:17px}
+  #packBtn{width:34px;padding:0}
+  #packBtn .ic3d{width:17px;height:17px;margin-right:0}
+  .pack-label{display:none}
+  #balance{display:none!important}
+  #toast{top:15%;padding:6px 14px;font-size:16px;background:rgba(10,24,38,.62);box-shadow:none}
+  #radio{left:10px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 108px);max-width:min(300px,46vw);padding:6px 10px;background:rgba(10,24,38,.55);box-shadow:none;backdrop-filter:blur(5px)}
+  #radio .r-who{font-size:10.5px}
+  #radio .r-text{font-size:13px;line-height:1.32}
+  #contextHint{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 100px);padding:4px 11px;font-size:13px;background:rgba(10,24,38,.55);box-shadow:none}
+  #joyBase{left:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);width:88px;height:88px;background:rgba(10,24,38,.30);border:1.5px solid rgba(143,227,242,.38);box-shadow:none;backdrop-filter:blur(3px)}
+  #joyBase .joy-ring{inset:19px}
+  #joyKnob{width:38px;height:38px;opacity:.92}
+  #buttons{right:12px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);gap:6px}
+  .btn-row{gap:6px}
+  .ctl-btn{min-width:50px;min-height:38px;padding:4px 8px;font-size:12px;letter-spacing:.05em;background:rgba(10,24,38,.42);border:1px solid rgba(92,196,226,.34);box-shadow:none;backdrop-filter:blur(5px)}
+  .ctl-btn .ic3d{width:13px;height:13px;margin-right:4px}
+  .ctl-btn.balance-btn{min-width:54px;min-height:40px}
+  .ctl-btn.balance-btn .ic3d{width:20px;height:20px}
+  #vignette{background:radial-gradient(ellipse at center,transparent 66%,rgba(4,12,20,.34) 100%)}
+  /* ---------- v12: capitulo/final cabem deitados, rolaveis, aceitar azul ---------- */
+  #chapterOverlay,#deliveredOverlay{padding:10px;align-items:center;justify-content:center}
+  #chapterOverlay .card,#deliveredOverlay .card{width:min(520px,94vw);max-width:520px;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 14px;scrollbar-width:thin}
+  #deliveredOverlay .card{width:min(440px,94vw);max-width:440px}
+  #chapterOverlay .kicker,#deliveredOverlay .kicker{font-size:11.5px;letter-spacing:.26em}
+  #chapterOverlay h1{font-size:clamp(30px,6vh,44px);margin:2px 0 4px}
+  #chapterOverlay .card p,#deliveredOverlay .card p{font-size:14.5px;line-height:1.38;margin:0 0 8px}
+  #chapterCargo{gap:6px;margin:8px 0 10px}
+  #chapterCargo span{padding:3px 8px;font-size:13px}
+  .story-quote{padding-left:10px}
+  #acceptBtn,#nextBtn,.big-btn{background:linear-gradient(160deg,#1783a8,#0d4f73)!important;border:1px solid rgba(143,227,242,.65);box-shadow:0 0 18px rgba(55,214,232,.35)}
+  #chapterOverlay .big-btn,#deliveredOverlay .big-btn{min-height:44px;font-size:19px;letter-spacing:.1em}
+  #chapterOverlay .ghost-btn,#deliveredOverlay .ghost-btn{min-height:38px;margin-top:7px;font-size:15px}
+  #grade{font-size:clamp(48px,11vh,72px);line-height:1}
+  .stats{gap:7px;margin:9px 0 11px}
+  .stats div{padding:6px 3px}
+  .stats .s-val{font-size:20px}
+  .stats .s-lab{font-size:9.5px}
+  .inv-actions{flex-wrap:wrap}
+  .inv-actions button{min-height:38px;font-size:13.5px;flex:1 1 40%}
+  #invUpgradeBtn{background:linear-gradient(160deg,#175b7a,#123a56)}
+  @media (max-height:520px){
+    #chapterOverlay .card,#deliveredOverlay .card{padding:10px 14px;max-height:calc(100dvh - 12px)}
+    #chapterOverlay h1{font-size:30px}
+    #chapterOverlay .card p,#deliveredOverlay .card p{font-size:13px;margin-bottom:6px}
+    #chapterCargo{margin:6px 0 8px}
+    #chapterOverlay .big-btn,#deliveredOverlay .big-btn{min-height:40px;font-size:17px}
+    #chapterOverlay .ghost-btn,#deliveredOverlay .ghost-btn{min-height:34px;font-size:14px}
+    #grade{font-size:46px}
+    .stats{margin:7px 0 9px}.stats .s-val{font-size:17px}
+    #radio{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
+  }
+
 </style>
 </head>
 <body class="menu">
@@ -401,7 +471,7 @@
 
 <div class="hud" id="compass" aria-hidden="true">
   <div class="c-track"><div class="c-ticks"></div><div class="c-center"></div><div id="compassMark"><svg class="ic3d" aria-hidden="true"><use href="#ic-marca"/></svg></div></div>
-  <div class="c-card" id="compassCard">N</div>
+  <div class="c-card" id="compassCard">N</div><div id="leanMini" aria-hidden="true"><span id="leanNeedle"></span></div>
 </div>
 
 <div class="hud" id="topRight">
@@ -495,10 +565,10 @@
       <div class="inv-sub" id="invSub">Toque num item do banquinho pra levar. Arraste ou toque em dois lugares pra reorganizar.</div>
       <div class="inv-sec"><span>Na mochila</span><span id="invCount">0/12</span></div>
       <div class="inv-grid" id="invGrid"></div>
-      <div class="inv-sec"><span>Banquinho — escolher levar</span></div>
+      <div class="inv-sec"><span>Comprar — uso único</span><span id="invCoins">0 moedas</span></div>
       <div class="inv-bench" id="invBench"></div>
       <div class="inv-weight"><div class="m-label" style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase"><span>Peso da mochila</span><b id="invWeight">0 / 40 kg</b></div><div class="m-track"><div id="invWeightFill"></div></div></div>
-      <div class="inv-actions"><button id="invRemoveBtn">Tirar item</button><button id="packCloseBtn">Voltar</button></div>
+      <div class="inv-actions"><button id="invUseBtn">Usar item</button><button id="invRemoveBtn">Tirar item</button><button id="invUpgradeBtn">Upar mochila</button><button id="packCloseBtn">Voltar</button></div>
     </section>
     <section class="inv-char" id="invChar" aria-label="Personagem. Arraste para rodar">
       <div class="inv-attrs">
@@ -508,6 +578,8 @@
         <div class="row"><span>Capítulo</span><b id="packChapter">—</b></div>
         <div class="row"><span>Destino</span><b id="packDest">—</b></div>
         <div class="row"><span>Fôlego</span><b id="invStamina">100%</b></div>
+        <div class="row"><span>Equilíbrio</span><b id="packBalance">centro</b></div>
+        <div class="row"><span>Moedas</span><b id="packCoins">0</b></div>
         <div class="row"><span><svg class="ic3d" aria-hidden="true"><use href="#ic-heart"/></svg>Curtidas</span><b id="packLikes">0</b></div>
         <div class="row"><span>Tempo · Quedas</span><b><span id="packTime">0:00</span> · <span id="packFalls">0</span></b></div>
       </div>
@@ -2035,9 +2107,11 @@ function deliver(){
   var grade=score>=90?"S":score>=78?"A":score>=62?"B":"C";
   var texts={S:"Entrega perfeita.",A:"Ótima entrega.",B:"Entregue, com danos.",C:"Chegou, mas apanhou."};
   G.totalTime+=G.time;G.totalFalls+=G.falls;
+  var coinReward=grade==="S"?180:grade==="A"?140:grade==="B"?100:70;
+  if(typeof shopCoins==="number"){shopCoins+=coinReward;shopSave();}
   var last=G.delivery>=CHAPTERS.length;
   $("grade").textContent=grade;
-  $("gradeText").textContent=(last?"O vale está ligado. ":"")+texts[grade];
+  $("gradeText").textContent=(last?"O vale está ligado. ":"")+texts[grade]+" +"+coinReward+" moedas.";
   $("outroText").textContent=named(chapter().outro);
   $("statTime").textContent=fmtTime(last?G.totalTime:G.time);
   $("statCargo").textContent=Math.round(G.cargo)+"%";
@@ -2067,14 +2141,18 @@ function fall(){
 
 /* ================= mochila / inventário ================= */
 function iconUse(name){return '<svg class="ic3d" aria-hidden="true"><use href="#ic-'+name+'"/></svg>';}
-var INV_CAP=40, INV_SLOTS=12;
+var shopCoins=250, shopCapLevel=0;
+try{var savedShop=JSON.parse(localStorage.getItem("thevalley-shop")||"null");if(savedShop){if(typeof savedShop.coins==="number")shopCoins=Math.max(0,savedShop.coins);if(typeof savedShop.capLevel==="number")shopCapLevel=Math.max(0,Math.min(4,savedShop.capLevel));}}catch(e){}
+function shopSave(){try{localStorage.setItem("thevalley-shop",JSON.stringify({coins:shopCoins,capLevel:shopCapLevel}));}catch(e){}}
+function upgradeCost(){return shopCapLevel>=4?null:200*(shopCapLevel+1);}
+var INV_CAP=40+shopCapLevel*10, INV_SLOTS=12;
 var INV_ITEMS=[
- {id:"escada",name:"Escada",kg:6,desc:"Escalar lugares altos"},
- {id:"corda",name:"Corda",kg:3,desc:"Descer e amarrar carga"},
- {id:"mascara",name:"Máscara",kg:1,desc:"Proteção reserva"},
- {id:"cura",name:"Cura",kg:1,desc:"Kit de emergência"},
- {id:"cantil",name:"Cantil",kg:2,desc:"Água limpa"},
- {id:"ferramenta",name:"Ferramenta",kg:4,desc:"Consertos no caminho"},
+ {id:"escada",name:"Escada",kg:6,price:80,use:true,desc:"Uso único: escalar lugares altos"},
+ {id:"corda",name:"Corda",kg:3,price:50,use:true,desc:"Uso único: descer e amarrar carga"},
+ {id:"mascara",name:"Máscara",kg:1,price:40,use:true,desc:"Uso único: proteção reserva"},
+ {id:"cura",name:"Cura",kg:1,price:35,use:true,desc:"Uso único: kit de emergência"},
+ {id:"cantil",name:"Cantil",kg:2,price:30,use:true,desc:"Uso único: água limpa"},
+ {id:"ferramenta",name:"Ferramenta",kg:4,price:60,use:true,desc:"Uso único: consertos no caminho"},
  {id:"perdida",name:"Perdida",kg:8,desc:"Encomenda achada no caminho"},
  {id:"encomenda",name:"Encomenda",kg:5,desc:"Entrega extra do banquinho"}
 ];
@@ -2117,24 +2195,31 @@ function invRender(){
     b.addEventListener("drop",function(e){e.preventDefault();if(invDrag>=0&&invDrag!==i){var t=invSlots[i];invSlots[i]=invSlots[invDrag];invSlots[invDrag]=t;invSel=i;invApply();invRender();refreshPack();}invDrag=-1;});
     grid.appendChild(b);
   });
-  INV_ITEMS.filter(function(x){return invSlots.indexOf(x.id)<0;}).forEach(function(x){
+  INV_ITEMS.forEach(function(x){
     var b=document.createElement("button");b.className="inv-slot";
-    b.innerHTML='<span class="ic">'+iconUse(x.id)+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg</span>';
-    b.setAttribute("aria-label","Levar "+x.name+", "+x.kg+" quilos. "+x.desc);
+    b.innerHTML='<span class="ic">'+iconUse(x.id)+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg'+(x.price?' · '+x.price+' moedas':'')+'</span>';
+    b.setAttribute("aria-label",(x.price?"Comprar ":"Levar ")+x.name+", "+x.kg+" quilos"+(x.price?", "+x.price+" moedas, uso único":"")+". "+x.desc);
     b.addEventListener("click",function(){
-      if(invWeight()+x.kg>INV_CAP){toast("Mochila cheia: máximo "+INV_CAP+" kg",true,2200);tone(220,0.18,"square",0.08);return;}
+      if(!x.price&&invSlots.indexOf(x.id)>=0){toast(x.name+" já está na mochila",false,2000);return;}
+      if(invWeight()+x.kg>INV_CAP){toast("Mochila cheia: máximo "+INV_CAP+" kg. Upa a mochila pra carregar mais.",true,2600);tone(220,0.18,"square",0.08);return;}
       var free=invSlots.indexOf(null);
       if(free<0){toast("Sem lugar na mochila",true,2200);return;}
+      if(x.price){
+        if(shopCoins<x.price){toast("Moedas insuficientes: "+x.name+" custa "+x.price+", você tem "+shopCoins,true,2600);tone(220,0.18,"square",0.08);return;}
+        shopCoins-=x.price;shopSave();
+      }
       invSlots[free]=x.id;invSel=free;invApply();invRender();refreshPack();tone(880,0.12,"sine",0.1);
-      $("invSub").textContent=x.name+" na mochila — olha no personagem. Arraste ele pra rodar.";
+      $("invSub").textContent=x.name+(x.price?" comprado por "+x.price+" moedas. Uso único: usou, sai da mochila.":" na mochila — olha no personagem. Arraste ele pra rodar.");
     });
     bench.appendChild(b);
   });
-  if(!bench.children.length)bench.innerHTML='<div class="inv-sub">Banquinho vazio — tudo na mochila.</div>';
+  if(!bench.children.length)bench.innerHTML='<div class="inv-sub">Nada pra comprar.</div>';
   $("invCount").textContent=invSlots.filter(Boolean).length+"/"+INV_SLOTS;
   $("invWeight").textContent=invWeight()+" / "+INV_CAP+" kg";
   $("invWeightFill").style.width=Math.min(100,invWeight()/INV_CAP*100)+"%";
   $("invWeightFill").style.background=invWeight()>INV_CAP*0.85?"#f2b04a":"#37d6e8";
+  if($("invCoins"))$("invCoins").textContent=shopCoins+" moedas";
+  if($("invUpgradeBtn")){var uc=upgradeCost();$("invUpgradeBtn").textContent=uc===null?"Mochila no máximo":"Upar mochila +10 kg · "+uc; }
 }
 function invSlotTap(i){
   if(invSel>=0&&invSel!==i){
@@ -2155,6 +2240,8 @@ function refreshPack(){
   $("packTime").textContent=fmtTime(G.time);
   $("packFalls").textContent=G.falls;
   $("invStamina").textContent=Math.round(G.stamina)+"%";
+  if($("packBalance"))$("packBalance").textContent=Math.abs(G.lean)<0.25?"centro":(G.lean<0?"esquerda ":"direita ")+Math.round(Math.abs(G.lean)*100)+"%";
+  if($("packCoins"))$("packCoins").textContent=shopCoins;
   updateHUD();
 }
 function openPack(){
@@ -2179,9 +2266,37 @@ function closePack(){
   $("packOverlay").classList.add("hidden");
   tone(560,0.12,"sine",0.1);
 }
+function useInvItem(){
+  if(invSel<0||!invSlots[invSel]){toast("Toque num item da mochila primeiro",false,2000);return false;}
+  var it=invItem(invSlots[invSel]);
+  if(!it.use){toast(it.name+" é encomenda: entrega, não usa",false,2400);return false;}
+  invSlots[invSel]=null;invSel=-1;
+  var msg=it.name+" usado e saiu da mochila.";
+  if(it.id==="cura"){G.stamina=Math.min(100,G.stamina+40);G.cargo=Math.min(100,G.cargo+10);msg="Cura usada: fôlego e carga recuperados. Saiu da mochila.";}
+  else if(it.id==="cantil"){G.stamina=100;msg="Cantil usado: fôlego cheio. Saiu da mochila.";}
+  else if(it.id==="ferramenta"){G.cargo=Math.min(100,G.cargo+20);msg="Ferramenta usada: carga consertada. Saiu da mochila.";}
+  else if(it.id==="mascara"){G.stamina=Math.min(100,G.stamina+20);msg="Máscara usada: proteção nova. Saiu da mochila.";}
+  else if(it.id==="escada"){msg="Escada usada e deixada no lugar. Saiu da mochila — compra outra se precisar.";}
+  else if(it.id==="corda"){msg="Corda usada e deixada no lugar. Saiu da mochila — compra outra se precisar.";}
+  invApply();invRender();refreshPack();updateHUD();toast(msg,false,3000);tone(740,0.16,"sine",0.12);speak(msg);
+  return true;
+}
+$("invUseBtn").addEventListener("click",useInvItem);
 $("invRemoveBtn").addEventListener("click",function(){
   if(invSel<0||!invSlots[invSel]){toast("Toque num item da mochila primeiro",false,2000);return;}
-  invSlots[invSel]=null;invSel=-1;invApply();invRender();refreshPack();tone(440,0.12,"sine",0.08);
+  var it=invItem(invSlots[invSel]),refund=it.price?Math.floor(it.price/2):0;
+  invSlots[invSel]=null;invSel=-1;
+  if(refund){shopCoins+=refund;shopSave();}
+  invApply();invRender();refreshPack();tone(440,0.12,"sine",0.08);
+  toast(it.name+" tirado"+(refund?". Reembolso de "+refund+" moedas.":"."),false,2400);
+});
+$("invUpgradeBtn").addEventListener("click",function(){
+  var cost=upgradeCost();
+  if(cost===null){toast("Mochila já está no máximo: "+INV_CAP+" kg",false,2400);return;}
+  if(shopCoins<cost){toast("Moedas insuficientes: upar custa "+cost+", você tem "+shopCoins,true,2600);tone(220,0.18,"square",0.08);return;}
+  shopCoins-=cost;shopCapLevel++;INV_CAP=40+shopCapLevel*10;shopSave();
+  invApply();invRender();refreshPack();tone(990,0.2,"sine",0.14);
+  toast("Mochila upada: agora carrega "+INV_CAP+" kg",false,3000);speak("Mochila upada. Agora carrega "+INV_CAP+" quilos.");
 });
 document.querySelectorAll(".inv-tab[data-soon]").forEach(function(t){
   t.addEventListener("click",function(){toast(t.dataset.soon+" vem depois — inventário agora",false,2000);});
@@ -2342,7 +2457,7 @@ function updateHUD(){
   if($("cargoFill")){$("cargoFill").style.width=G.cargo+"%";$("cargoFill").style.background=G.cargo>55?"#37d6e8":G.cargo>28?"#f2b04a":"#e5484d";}
   $("staminaVal").textContent=Math.round(G.stamina)+"%";
   $("staminaFill").style.width=G.stamina+"%";
-  $("balanceNeedle").style.left=(50+clamp(G.lean,-1,1)*48)+"%";
+  $("balanceNeedle").style.left=(50+clamp(G.lean,-1,1)*48)+"%";if($("leanNeedle"))$("leanNeedle").style.left=(50+clamp(G.lean,-1,1)*46)+"%";
   /* compass */
   var bearing=Math.atan2(G.to.x-G.pos.x,G.to.z-G.pos.z);
   var rel=G.camYaw-bearing;
@@ -2762,7 +2877,7 @@ function frame(now){
     var b=$("errBox");b.style.display="block";b.textContent="Erro: "+err.message;
   }
 }
-window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,invSlots:invSlots,invGear:invGear,cargoG:cargoG,porter:porter,scene:scene,invScene:invScene,invApply:invApply,radarAntenna:radarAntenna,radarHead:radarHead,radarTip:radarTip};
+window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,useInvItem:useInvItem,getShop:function(){return{coins:shopCoins,capLevel:shopCapLevel,cap:INV_CAP};},invSlots:invSlots,invGear:invGear,cargoG:cargoG,porter:porter,scene:scene,invScene:invScene,invApply:invApply,radarAntenna:radarAntenna,radarHead:radarHead,radarTip:radarTip};
 resetDelivery();
 porter.position.set(G.pos.x,terrainH(G.pos.x,G.pos.z),G.pos.z);
 porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
