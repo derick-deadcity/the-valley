@@ -1,7 +1,7 @@
 {
-  "version": 12,
-  "versionName": "12.0",
+  "version": 13,
+  "versionName": "13.0",
   "url": "index.html",
-  "sha256": "ce4dc9fb0c1d6c208397a6ec58dc9707d25903fa888df4878f9a84290bbe221f",
-  "notes": "The Valley versao 12: HUD limpo pequeno transparente, sem barra de equilibrio na tela, telas de capitulo/final sem corte, itens de uso unico compráveis e up de mochila."
+  "sha256": "b05fde1fe63e94be6bcd35dd25a78ddc23a3f227f17376e3e03fedd54378e79a",
+  "notes": "The Valley versao 13: inventario sem sobreposicao e sem emoji, abas Personagem/Mapa/Missoes funcionando, comprar e upar so nos bunkers, chuva acida radioativa corroi roupa e mascara (procurar abrigo)."
 }

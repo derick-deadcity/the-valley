@@ -416,6 +416,42 @@
     #radio{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 104px)}
   }
 
+
+  /* ---------- v13: inventario sem sobreposicao, abas funcionais ---------- */
+  #packOverlay .inv{grid-template-columns:104px minmax(300px,38vw) 1fr;gap:12px;padding:14px 14px 12px 12px}
+  .inv-tabs{padding-top:34px}
+  .inv-tab{padding:9px 8px;font-size:12px}
+  .inv-main{max-height:100%;overflow-y:auto;overflow-x:hidden;padding:12px 14px}
+  .inv-main h1{font-size:clamp(26px,3.2vw,38px)}
+  .inv-sub{font-size:12.5px;margin-bottom:8px}
+  .inv-sec{margin:9px 0 5px}
+  .inv-slot .ic{width:clamp(30px,3.6vw,40px);height:clamp(30px,3.6vw,40px)}
+  .inv-bench .inv-slot{min-height:54px}
+  .inv-slot.locked-shop{opacity:.45;filter:grayscale(.6)}
+  .inv-actions button{min-height:38px;font-size:14px}
+  .inv-attrs{width:152px;padding:8px 10px;top:4px;right:0}
+  .inv-attrs h2{font-size:20px}
+  .inv-attrs .row{font-size:11.5px;padding:3px 0}
+  .inv-hint{left:auto;right:6px;transform:none;bottom:6px;font-size:12px;padding:5px 10px}
+  .inv-panel{display:none}
+  .inv-panel.on{display:block}
+  .char-rows{background:rgba(13,29,44,.92);border:1px solid rgba(92,196,226,.32);padding:6px 12px}
+  .char-rows .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid rgba(143,227,242,.18);color:#d7e8f2}
+  .char-rows .row:first-child{border-top:none}
+  .char-rows .row b{color:#fff;text-align:right}
+  .suit-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .suit-opt{background:linear-gradient(160deg,#1d364c,#101f30);border:1px solid rgba(92,196,226,.38);color:#fff;padding:8px 6px;cursor:pointer;font:700 12px "Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+  .suit-opt .sw{display:block;height:22px;margin-bottom:6px;border:1px solid rgba(255,255,255,.35)}
+  .suit-opt.on{outline:2px solid #37d6e8;box-shadow:0 0 16px rgba(55,214,232,.45)}
+  #valleyMap{width:100%;max-height:46vh;background:linear-gradient(160deg,#102334,#0a1826);border:1px solid rgba(92,196,226,.38);display:block}
+  .mission-list{display:flex;flex-direction:column;gap:6px}
+  .mission{background:linear-gradient(160deg,#1d364c,#101f30);border:1px solid rgba(92,196,226,.34);color:#fff;text-align:left;padding:9px 12px;cursor:pointer;width:100%}
+  .mission .m-top{display:flex;justify-content:space-between;gap:10px;font:700 15px "Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .mission .m-st{color:#8fe3f2}
+  .mission .m-desc{font-size:12.5px;color:#d7e8f2;margin-top:3px;line-height:1.35}
+  .mission.atual{outline:2px solid #37d6e8;box-shadow:0 0 16px rgba(55,214,232,.4)}
+  .mission.bloqueada{opacity:.5}
+  @media(max-height:520px){.inv-tabs{padding-top:16px}.inv-main h1{font-size:26px}.inv-bench .inv-slot{min-height:46px}.inv-attrs{transform:scale(.86)}#valleyMap{max-height:42vh}}
 </style>
 </head>
 <body class="menu">
@@ -452,7 +488,7 @@
 <symbol id="ic-stop" viewBox="0 0 64 64"><rect x="17" y="17" width="30" height="30" rx="4" fill="url(#gOrange)" stroke="#7d3c0d" stroke-width="2"/></symbol>
 <symbol id="ic-chevL" viewBox="0 0 64 64"><path d="M42 12 L20 32 L42 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 12 L20 32 L42 52" fill="none" stroke="#37d6e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="ic-chevR" viewBox="0 0 64 64"><path d="M22 12 L44 32 L22 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12 L44 32 L22 52" fill="none" stroke="#37d6e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="ic-heart" viewBox="0 0 64 64"><path d="M32 55 C12 40 7 28 12 18 C16 10 27 10 32 19 C37 10 48 10 52 18 C57 28 52 40 32 55 Z" fill="url(#gRed)" stroke="#7d161c" stroke-width="2"/><ellipse cx="22" cy="21" rx="5" ry="3.4" fill="rgba(255,255,255,.65)" transform="rotate(-24 22 21)"/></symbol>
+
 <symbol id="ic-rotate" viewBox="0 0 64 64"><path d="M14 24 A19 19 0 0 1 46 17" fill="none" stroke="#37d6e8" stroke-width="5" stroke-linecap="round"/><polygon points="48,7 52,20 39,19" fill="#f2b04a"/><path d="M50 40 A19 19 0 0 1 18 47" fill="none" stroke="#37d6e8" stroke-width="5" stroke-linecap="round"/><polygon points="16,57 12,44 25,45" fill="#f2b04a"/></symbol>
 <symbol id="ic-marca" viewBox="0 0 64 64"><polygon points="32,6 54,32 32,58 10,32" fill="url(#gCyan)" stroke="#0d5a6e" stroke-width="2"/><polygon points="32,18 43,32 32,46 21,32" fill="rgba(255,255,255,.55)"/></symbol>
 <symbol id="ic-vazio" viewBox="0 0 64 64"><rect x="13" y="13" width="38" height="38" rx="6" fill="none" stroke="#7d8f99" stroke-width="2.6" stroke-dasharray="6 5"/><circle cx="32" cy="32" r="3" fill="#9db2bc"/></symbol>
@@ -554,21 +590,49 @@
 <div class="overlay hidden" id="packOverlay" role="dialog" aria-label="Mochila e inventário">
   <div class="inv">
     <nav class="inv-tabs" aria-label="Inventário">
-      <button class="inv-tab on">Inventário</button>
-      <button class="inv-tab" data-soon="Personagem">Personagem</button>
-      <button class="inv-tab" data-soon="Mapa">Mapa</button>
-      <button class="inv-tab" data-soon="Missões">Missões</button>
+      <button class="inv-tab on" data-tab="inventario">Inventário</button>
+      <button class="inv-tab" data-tab="personagem">Personagem</button>
+      <button class="inv-tab" data-tab="mapa">Mapa</button>
+      <button class="inv-tab" data-tab="missoes">Missões</button>
     </nav>
     <section class="inv-main">
+     <div class="inv-panel on" id="panel-inventario">
       <div class="inv-kicker">Equipamento · Encomendas</div>
       <h1>Mochila</h1>
       <div class="inv-sub" id="invSub">Toque num item do banquinho pra levar. Arraste ou toque em dois lugares pra reorganizar.</div>
       <div class="inv-sec"><span>Na mochila</span><span id="invCount">0/12</span></div>
       <div class="inv-grid" id="invGrid"></div>
-      <div class="inv-sec"><span>Comprar — uso único</span><span id="invCoins">0 moedas</span></div>
+      <div class="inv-sec"><span id="shopTitle">Loja do bunker — uso único</span><span id="invCoins">0 moedas</span></div><div class="inv-sub" id="shopNote"></div>
       <div class="inv-bench" id="invBench"></div>
       <div class="inv-weight"><div class="m-label" style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase"><span>Peso da mochila</span><b id="invWeight">0 / 40 kg</b></div><div class="m-track"><div id="invWeightFill"></div></div></div>
       <div class="inv-actions"><button id="invUseBtn">Usar item</button><button id="invRemoveBtn">Tirar item</button><button id="invUpgradeBtn">Upar mochila</button><button id="packCloseBtn">Voltar</button></div>
+     </div>
+     <div class="inv-panel" id="panel-personagem">
+      <div class="inv-kicker">Entregador</div>
+      <h1 id="charName">Mabo</h1>
+      <div class="inv-sub">Arraste o personagem pra rodar e ver a roupa e os equipamentos de todos os lados.</div>
+      <div class="inv-sec"><span>Atributos</span></div>
+      <div class="char-rows" id="charRows"></div>
+      <div class="inv-sec"><span>Roupa</span><span id="suitName">Entregador azul</span></div>
+      <div class="suit-opts" id="suitOpts"></div>
+      <div class="inv-sub" id="suitNote">Chuva ácida radioativa corrói roupa e máscara. Em chuva forte, procura abrigo. Máscara na mochila protege mais.</div>
+      <div class="inv-actions"><button class="pack-back">Voltar</button></div>
+     </div>
+     <div class="inv-panel" id="panel-mapa">
+      <div class="inv-kicker">Vale</div>
+      <h1>Mapa</h1>
+      <div class="inv-sub" id="mapSub">Bolinha ciano: destino. Bolinha branca: você.</div>
+      <svg id="valleyMap" viewBox="0 0 300 340" role="img" aria-label="Mapa do vale com destino e distância"></svg>
+      <div class="char-rows" id="mapRows"></div>
+      <div class="inv-actions"><button class="pack-back">Voltar</button></div>
+     </div>
+     <div class="inv-panel" id="panel-missoes">
+      <div class="inv-kicker">Entregas</div>
+      <h1>Missões</h1>
+      <div class="inv-sub">Cinco entregas pra religar o sul e o norte.</div>
+      <div class="mission-list" id="missionList"></div>
+      <div class="inv-actions"><button class="pack-back">Voltar</button></div>
+     </div>
     </section>
     <section class="inv-char" id="invChar" aria-label="Personagem. Arraste para rodar">
       <div class="inv-attrs">
@@ -578,9 +642,10 @@
         <div class="row"><span>Capítulo</span><b id="packChapter">—</b></div>
         <div class="row"><span>Destino</span><b id="packDest">—</b></div>
         <div class="row"><span>Fôlego</span><b id="invStamina">100%</b></div>
+        <div class="row"><span>Roupa</span><b id="packSuit">100%</b></div>
         <div class="row"><span>Equilíbrio</span><b id="packBalance">centro</b></div>
         <div class="row"><span>Moedas</span><b id="packCoins">0</b></div>
-        <div class="row"><span><svg class="ic3d" aria-hidden="true"><use href="#ic-heart"/></svg>Curtidas</span><b id="packLikes">0</b></div>
+        <div class="row"><span>Curtidas</span><b id="packLikes">0</b></div>
         <div class="row"><span>Tempo · Quedas</span><b><span id="packTime">0:00</span> · <span id="packFalls">0</span></b></div>
       </div>
       <div class="inv-hint"><svg class="ic3d" aria-hidden="true"><use href="#ic-rotate"/></svg>arraste pra rodar o personagem</div>
@@ -1948,7 +2013,7 @@ var CHAPTERS=[
   story:"A febre chegou ao norte e o remédio acabou. Lina chamou o único nome que ainda atravessa o vale: o seu.",
   quote:"“{nome}, se você chegar, meu irmão vive.” — Lina",
   radioStart:"{nome}? É a Lina. Siga o feixe azul e não corre na ladeira.",
-  radioMid:"Meio do vale. A chuva corrói a carga: atravessa rápido, sem cair.",
+  radioMid:"Meio do vale. Chuva ácida radioativa corrói roupa e máscara: procura abrigo se apertar.",
   outro:"Lina abraçou a caixa chorando. Naquela noite, o irmão dela abriu os olhos."},
  {title:"Sementes do sul",cargo:"Sementes",weight:52,from:"B",rain:0.95,wind:0.9,shadows:2,fragile:1,
   story:"O norte mandou sementes guardadas desde antes da Chuva. Se chegarem ao sul, na primavera o vale inteiro come. As Sombras já farejaram o caminho.",
@@ -2011,7 +2076,7 @@ var G={
   autoWalk:false,running:false,
   fallTimer:0,pingTimer:0,warnTimer:0,stepSide:1,
   rainHeavy:false,wasInRiver:false,toastFlags:{},
-  likes:0,crouching:false,totalTime:0,totalFalls:0,radioMidDone:false,shadowWarned:false,radarTimer:0,
+  likes:0,suit:100,crouching:false,totalTime:0,totalFalls:0,radioMidDone:false,shadowWarned:false,radarTimer:0,
   camYaw:0,camPitch:0.34,camDist:9.5,lastDrag:-9,menuAngle:0
 };
 function destDist(){return Math.hypot(G.to.x-G.pos.x,G.to.z-G.pos.z);}
@@ -2040,7 +2105,7 @@ function resetDelivery(keepNumber){
   G.heading=Math.atan2(G.to.x-G.pos.x,G.to.z-G.pos.z);
   G.camYaw=G.heading;G.camPitch=0.34;
   G.speed=0;G.lean=0;G.leanVel=0;G.falls=0;
-  G.cargo=100;G.stamina=100;G.time=0;
+  G.cargo=100;G.stamina=100;G.suit=100;G.time=0;
   G.autoWalk=false;G.running=false;G.toastFlags={};
   G.weight=ch.weight+(typeof invWeight==="function"?invWeight():0);
   cargoG.visible=false; /* nada fixo nas costas, gameplay e inventario */
@@ -2181,6 +2246,7 @@ function invApply(){
   }
   invSave();
 }
+function nearBunker(){return Math.hypot(TERM_A.x-G.pos.x,TERM_A.z-G.pos.z)<16||Math.hypot(TERM_B.x-G.pos.x,TERM_B.z-G.pos.z)<16;}
 function invRender(){
   var grid=$("invGrid"),bench=$("invBench");grid.innerHTML="";bench.innerHTML="";
   invSlots.forEach(function(id,i){
@@ -2195,11 +2261,15 @@ function invRender(){
     b.addEventListener("drop",function(e){e.preventDefault();if(invDrag>=0&&invDrag!==i){var t=invSlots[i];invSlots[i]=invSlots[invDrag];invSlots[invDrag]=t;invSel=i;invApply();invRender();refreshPack();}invDrag=-1;});
     grid.appendChild(b);
   });
+  var inBunker=nearBunker();
+  if($("shopNote"))$("shopNote").textContent=inBunker?"Você está num bunker: pode comprar e upar aqui.":"Comprar e upar só dentro dos bunkers (Abrigo do Sul e Terminal do Norte). No caminho, só usar e reorganizar.";
+  if($("shopTitle"))$("shopTitle").textContent=inBunker?"Loja do bunker — uso único":"Loja — só nos bunkers";
   INV_ITEMS.forEach(function(x){
-    var b=document.createElement("button");b.className="inv-slot";
+    var b=document.createElement("button");b.className="inv-slot"+(inBunker?"":" locked-shop");b.disabled=!inBunker;
     b.innerHTML='<span class="ic">'+iconUse(x.id)+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg'+(x.price?' · '+x.price+' moedas':'')+'</span>';
     b.setAttribute("aria-label",(x.price?"Comprar ":"Levar ")+x.name+", "+x.kg+" quilos"+(x.price?", "+x.price+" moedas, uso único":"")+". "+x.desc);
     b.addEventListener("click",function(){
+      if(!nearBunker()){toast("Comprar só dentro dos bunkers",true,2400);return;}
       if(!x.price&&invSlots.indexOf(x.id)>=0){toast(x.name+" já está na mochila",false,2000);return;}
       if(invWeight()+x.kg>INV_CAP){toast("Mochila cheia: máximo "+INV_CAP+" kg. Upa a mochila pra carregar mais.",true,2600);tone(220,0.18,"square",0.08);return;}
       var free=invSlots.indexOf(null);
@@ -2219,7 +2289,7 @@ function invRender(){
   $("invWeightFill").style.width=Math.min(100,invWeight()/INV_CAP*100)+"%";
   $("invWeightFill").style.background=invWeight()>INV_CAP*0.85?"#f2b04a":"#37d6e8";
   if($("invCoins"))$("invCoins").textContent=shopCoins+" moedas";
-  if($("invUpgradeBtn")){var uc=upgradeCost();$("invUpgradeBtn").textContent=uc===null?"Mochila no máximo":"Upar mochila +10 kg · "+uc; }
+  if($("invUpgradeBtn")){var uc=upgradeCost();$("invUpgradeBtn").textContent=!nearBunker()?"Upar — só no bunker":(uc===null?"Mochila no máximo":"Upar mochila +10 kg · "+uc);$("invUpgradeBtn").disabled=!nearBunker();}
 }
 function invSlotTap(i){
   if(invSel>=0&&invSel!==i){
@@ -2242,6 +2312,7 @@ function refreshPack(){
   $("invStamina").textContent=Math.round(G.stamina)+"%";
   if($("packBalance"))$("packBalance").textContent=Math.abs(G.lean)<0.25?"centro":(G.lean<0?"esquerda ":"direita ")+Math.round(Math.abs(G.lean)*100)+"%";
   if($("packCoins"))$("packCoins").textContent=shopCoins;
+  if($("packSuit"))$("packSuit").textContent=Math.round(G.suit)+"%";
   updateHUD();
 }
 function openPack(){
@@ -2252,7 +2323,7 @@ function openPack(){
   invScene.add(porter);
   renderer.shadowMap.needsUpdate=true;
   document.body.classList.add("pack");
-  invApply();invRender();refreshPack();
+  invApply();invRender();refreshPack();showTab("inventario");
   $("packOverlay").classList.remove("hidden");
   ensureAudio();tone(740,0.14,"sine",0.12);
   speak("Mochila. Peso "+invWeight()+" de "+INV_CAP+" quilos. Carga: "+chapter().cargo+". Faltam "+Math.round(destDist())+" metros.");
@@ -2272,10 +2343,10 @@ function useInvItem(){
   if(!it.use){toast(it.name+" é encomenda: entrega, não usa",false,2400);return false;}
   invSlots[invSel]=null;invSel=-1;
   var msg=it.name+" usado e saiu da mochila.";
-  if(it.id==="cura"){G.stamina=Math.min(100,G.stamina+40);G.cargo=Math.min(100,G.cargo+10);msg="Cura usada: fôlego e carga recuperados. Saiu da mochila.";}
+  if(it.id==="cura"){G.stamina=Math.min(100,G.stamina+40);G.cargo=Math.min(100,G.cargo+10);G.suit=Math.min(100,G.suit+30);msg="Cura usada: fôlego e carga recuperados. Saiu da mochila.";}
   else if(it.id==="cantil"){G.stamina=100;msg="Cantil usado: fôlego cheio. Saiu da mochila.";}
   else if(it.id==="ferramenta"){G.cargo=Math.min(100,G.cargo+20);msg="Ferramenta usada: carga consertada. Saiu da mochila.";}
-  else if(it.id==="mascara"){G.stamina=Math.min(100,G.stamina+20);msg="Máscara usada: proteção nova. Saiu da mochila.";}
+  else if(it.id==="mascara"){G.stamina=Math.min(100,G.stamina+20);G.suit=100;msg="Máscara usada: roupa e máscara renovadas. Saiu da mochila.";}
   else if(it.id==="escada"){msg="Escada usada e deixada no lugar. Saiu da mochila — compra outra se precisar.";}
   else if(it.id==="corda"){msg="Corda usada e deixada no lugar. Saiu da mochila — compra outra se precisar.";}
   invApply();invRender();refreshPack();updateHUD();toast(msg,false,3000);tone(740,0.16,"sine",0.12);speak(msg);
@@ -2291,6 +2362,7 @@ $("invRemoveBtn").addEventListener("click",function(){
   toast(it.name+" tirado"+(refund?". Reembolso de "+refund+" moedas.":"."),false,2400);
 });
 $("invUpgradeBtn").addEventListener("click",function(){
+  if(!nearBunker()){toast("Upar mochila só dentro dos bunkers",true,2400);return;}
   var cost=upgradeCost();
   if(cost===null){toast("Mochila já está no máximo: "+INV_CAP+" kg",false,2400);return;}
   if(shopCoins<cost){toast("Moedas insuficientes: upar custa "+cost+", você tem "+shopCoins,true,2600);tone(220,0.18,"square",0.08);return;}
@@ -2298,9 +2370,98 @@ $("invUpgradeBtn").addEventListener("click",function(){
   invApply();invRender();refreshPack();tone(990,0.2,"sine",0.14);
   toast("Mochila upada: agora carrega "+INV_CAP+" kg",false,3000);speak("Mochila upada. Agora carrega "+INV_CAP+" quilos.");
 });
-document.querySelectorAll(".inv-tab[data-soon]").forEach(function(t){
-  t.addEventListener("click",function(){toast(t.dataset.soon+" vem depois — inventário agora",false,2000);});
+var SUITS=[
+ {id:"azul",name:"Entregador azul",color:0x4a6d8c,css:"#4a6d8c"},
+ {id:"grafite",name:"Proteção grafite",color:0x33424f,css:"#33424f"},
+ {id:"verde",name:"Vale verde",color:0x3d6b52,css:"#3d6b52"}
+];
+var suitId="azul";
+try{suitId=localStorage.getItem("thevalley-suit")||"azul";}catch(e){}
+function applySuit(id){
+  var su=SUITS.filter(function(x){return x.id===id;})[0]||SUITS[0];suitId=su.id;
+  suitMat.color.setHex(su.color);
+  try{localStorage.setItem("thevalley-suit",su.id);}catch(e){}
+  if($("suitName"))$("suitName").textContent=su.name;
+  document.querySelectorAll(".suit-opt").forEach(function(b){b.classList.toggle("on",b.dataset.suit===su.id);});
+}
+function renderChar(){
+  $("charName").textContent=boot.heroName||heroName;
+  var rows=[
+   ["Fôlego",Math.round(G.stamina)+"%"],
+   ["Roupa / máscara",Math.round(G.suit)+"%"],
+   ["Carga",chapter().cargo+" · "+chapter().weight+" kg"],
+   ["Estado da carga",Math.round(G.cargo)+"%"],
+   ["Peso na mochila",invWeight()+" / "+INV_CAP+" kg"],
+   ["Peso total",G.weight+" kg"],
+   ["Moedas",shopCoins],
+   ["Curtidas",G.likes],
+   ["Capítulo",G.delivery+" de "+CHAPTERS.length],
+   ["Tempo · Quedas",fmtTime(G.time)+" · "+G.falls]
+  ];
+  $("charRows").innerHTML=rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join("");
+  var so=$("suitOpts");so.innerHTML="";
+  SUITS.forEach(function(su){
+    var b=document.createElement("button");b.className="suit-opt"+(su.id===suitId?" on":"");b.dataset.suit=su.id;
+    b.innerHTML='<span class="sw" style="background:'+su.css+'"></span>'+su.name;
+    b.setAttribute("aria-label","Vestir roupa "+su.name);
+    b.addEventListener("click",function(){applySuit(su.id);tone(740,0.12,"sine",0.1);toast("Roupa: "+su.name,false,2000);});
+    so.appendChild(b);
+  });
+  applySuit(suitId);
+}
+function mapXY(x,z){return [30+(x+70)/150*240,20+(z+130)/260*300];}
+function renderMap(){
+  var dest=G.to,from=G.from,d=Math.round(destDist());
+  var a=mapXY(TERM_A.x,TERM_A.z),b=mapXY(TERM_B.x,TERM_B.z),me=mapXY(G.pos.x,G.pos.z),dp=mapXY(dest.x,dest.z);
+  var destName=dest===TERM_B?"Terminal do Norte":"Abrigo do Sul";
+  $("mapSub").textContent="Bolinha ciano: "+destName+". Bolinha branca: você. Faltam "+d+" m.";
+  $("valleyMap").innerHTML=
+   '<path d="M10 155 C90 140 150 170 290 145" fill="none" stroke="#1b6f8c" stroke-width="10" opacity="0.55"/>'+
+   '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="rgba(143,227,242,.35)" stroke-width="2" stroke-dasharray="5 5"/>'+
+   '<line x1="'+me[0]+'" y1="'+me[1]+'" x2="'+dp[0]+'" y2="'+dp[1]+'" stroke="#37d6e8" stroke-width="2.5"/>'+
+   '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="7" fill="#f2a13c" stroke="#fff" stroke-width="2"/>'+
+   '<circle cx="'+b[0]+'" cy="'+b[1]+'" r="7" fill="#37d6e8" stroke="#fff" stroke-width="2"/>'+
+   '<text x="'+a[0]+'" y="'+(a[1]+22)+'" fill="#fff" font-size="11" text-anchor="middle">Abrigo do Sul</text>'+
+   '<text x="'+b[0]+'" y="'+(b[1]-14)+'" fill="#fff" font-size="11" text-anchor="middle">Terminal do Norte</text>'+
+   '<circle cx="'+dp[0]+'" cy="'+dp[1]+'" r="13" fill="none" stroke="#37d6e8" stroke-width="2"><animate attributeName="r" values="9;16;9" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'+
+   '<circle cx="'+dp[0]+'" cy="'+dp[1]+'" r="6" fill="#37d6e8" stroke="#fff" stroke-width="2"/>'+
+   '<circle cx="'+me[0]+'" cy="'+me[1]+'" r="6" fill="#fff" stroke="#37d6e8" stroke-width="3"/>'+
+   '<text x="'+me[0]+'" y="'+(me[1]-12)+'" fill="#fff" font-size="11" text-anchor="middle">você</text>';
+  $("mapRows").innerHTML=
+   '<div class="row"><span>Destino</span><b>'+destName+'</b></div>'+
+   '<div class="row"><span>Distância</span><b>'+d+' m</b></div>'+
+   '<div class="row"><span>Carga</span><b>'+chapter().cargo+'</b></div>'+
+   '<div class="row"><span>Capítulo</span><b>'+G.delivery+' de '+CHAPTERS.length+' · '+chapter().title+'</b></div>';
+}
+function renderMissions(){
+  var list=$("missionList");list.innerHTML="";
+  CHAPTERS.forEach(function(ch,i){
+    var n=i+1,st=n<G.delivery?"Concluída":(n===G.delivery?"Atual":"Bloqueada");
+    var b=document.createElement("button");
+    b.className="mission"+(n===G.delivery?" atual":n>G.delivery?" bloqueada":"");
+    b.innerHTML='<span class="m-top"><span>Capítulo '+n+' · '+ch.title+'</span><span class="m-st">'+st+'</span></span><span class="m-desc">'+ch.cargo+' · '+ch.weight+' kg — '+named(ch.story)+'</span>';
+    b.addEventListener("click",function(){
+      if(n===G.delivery){var msg="Missão atual: "+ch.title+". Levar "+ch.cargo+", faltam "+Math.round(destDist())+" metros.";toast(msg,false,3200);speak(msg);}
+      else if(n<G.delivery)toast("Capítulo "+n+" já entregue: "+ch.title,false,2400);
+      else toast("Capítulo "+n+" bloqueado: termina a entrega atual primeiro",false,2400);
+    });
+    list.appendChild(b);
+  });
+}
+function showTab(name){
+  document.querySelectorAll(".inv-tab").forEach(function(t){t.classList.toggle("on",t.dataset.tab===name);});
+  document.querySelectorAll(".inv-panel").forEach(function(pn){pn.classList.toggle("on",pn.id==="panel-"+name);});
+  if(name==="personagem")renderChar();
+  else if(name==="mapa")renderMap();
+  else if(name==="missoes")renderMissions();
+  else{invRender();refreshPack();}
+  tone(660,0.09,"sine",0.07);
+}
+document.querySelectorAll(".inv-tab[data-tab]").forEach(function(t){
+  t.addEventListener("click",function(){showTab(t.dataset.tab);});
 });
+document.querySelectorAll(".pack-back").forEach(function(b){b.addEventListener("click",closePack);});
+applySuit(suitId);
 (function invRotate(){
   var el=$("invChar"),drag=null;
   el.addEventListener("pointerdown",function(e){drag={id:e.pointerId,x:e.clientX};el.setPointerCapture(e.pointerId);});
@@ -2582,10 +2743,17 @@ function step(dt){
     var heavy=G.pos.z<-18&&G.pos.z>-72;
     if(heavy&&!G.rainHeavy&&!G.toastFlags.rain){
       G.toastFlags.rain=true;
-      toast("Chuva temporal corrói a carga!",true,3400);
+      toast("Chuva ácida radioativa corrói roupa e máscara! Procura abrigo",true,3400);
+      speak("Chuva ácida radioativa. Corrói roupa e máscara. Procura abrigo.");
     }
     G.rainHeavy=heavy;
-    if(heavy&&!nearShelter)G.cargo=Math.max(0,G.cargo-dt*0.22*chapter().rain*chapter().fragile);
+    if(heavy&&!nearShelter){
+      var hasMask=invSlots.indexOf("mascara")>=0;
+      G.suit=Math.max(0,G.suit-dt*(hasMask?0.55:1.25)*chapter().rain);
+      if(G.suit<=0)G.stamina=Math.max(0,G.stamina-dt*6);
+      if(G.suit<30&&!G.toastFlags.suit){G.toastFlags.suit=true;toast("Roupa quase corroída! Abrigo ou máscara nova",true,3200);}
+    }
+    if(nearShelter)G.suit=Math.min(100,G.suit+dt*4);
     if(!G.radioMidDone&&destDist()<105){
       G.radioMidDone=true;
       radio(G.to===TERM_B?"Lina":"Marta",named(chapter().radioMid),6800);
@@ -2631,7 +2799,7 @@ function step(dt){
         hint=s.name+" — descansando";
         if(!s.visited){
           s.visited=true;G.likes+=8;
-          radio(s.name,"Chuva não corrói aqui. Descansa, "+(boot.heroName||heroName)+".",5600);
+          radio(s.name,"Aqui a chuva ácida não corrói tua roupa. Descansa, "+(boot.heroName||heroName)+".",5600);
         }
       }
     });
@@ -2772,8 +2940,8 @@ function step(dt){
     /* camera da tela separada: personagem em pe na frente, fora do gameplay */
     invCamera.aspect=window.innerWidth/window.innerHeight;
     invCamera.updateProjectionMatrix();
-    invCamera.position.set(2.6,1.75,6.4);
-    invCamera.setViewOffset(window.innerWidth,window.innerHeight,-window.innerWidth*0.23,0,window.innerWidth,window.innerHeight);
+    invCamera.position.set(2.6,1.75,7.0);
+    invCamera.setViewOffset(window.innerWidth,window.innerHeight,-window.innerWidth*0.30,0,window.innerWidth,window.innerHeight);
     invCamera.lookAt(0.55,1.28,0);
   }else if(G.state==="menu"||G.state==="chapter"){camera.clearViewOffset();
     var sway=Math.sin(elapsed*0.16)*0.42;
@@ -2877,7 +3045,7 @@ function frame(now){
     var b=$("errBox");b.style.display="block";b.textContent="Erro: "+err.message;
   }
 }
-window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,useInvItem:useInvItem,getShop:function(){return{coins:shopCoins,capLevel:shopCapLevel,cap:INV_CAP};},invSlots:invSlots,invGear:invGear,cargoG:cargoG,porter:porter,scene:scene,invScene:invScene,invApply:invApply,radarAntenna:radarAntenna,radarHead:radarHead,radarTip:radarTip};
+window.__theValley={G:G,openPack:openPack,closePack:closePack,showTab:showTab,nearBunker:nearBunker,renderMap:renderMap,renderChar:renderChar,renderMissions:renderMissions,startPlay:startPlay,useInvItem:useInvItem,getShop:function(){return{coins:shopCoins,capLevel:shopCapLevel,cap:INV_CAP};},invSlots:invSlots,invGear:invGear,cargoG:cargoG,porter:porter,scene:scene,invScene:invScene,invApply:invApply,radarAntenna:radarAntenna,radarHead:radarHead,radarTip:radarTip};
 resetDelivery();
 porter.position.set(G.pos.x,terrainH(G.pos.x,G.pos.z),G.pos.z);
 porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
