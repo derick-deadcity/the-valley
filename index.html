@@ -136,6 +136,42 @@
     .menu-opt{min-height:38px;padding:6px 12px;font-size:20px}
     #menuOverlay .menu-hint{margin-top:8px}
   }
+
+  /* ---------- inventário / mochila ---------- */
+  #packOverlay{padding:0;align-items:stretch;justify-content:flex-start;background:linear-gradient(90deg,rgba(5,11,16,.88) 0%,rgba(5,11,16,.72) 48%,rgba(5,11,16,.08) 78%,rgba(5,11,16,.28));backdrop-filter:blur(2px)}
+  #packOverlay .inv{width:100%;height:100%;display:grid;grid-template-columns:118px minmax(330px,46vw) 1fr;gap:14px;padding:18px 18px 16px 14px}
+  .inv-tabs{display:flex;flex-direction:column;gap:3px;padding-top:54px}
+  .inv-tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-left:3px solid transparent;color:#b9cdd0;padding:10px 9px;text-align:left;font:600 13px "Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .inv-tab.on{background:rgba(235,242,243,.88);color:#10202a;border-left-color:#f2b04a}
+  .inv-main{min-width:0;overflow:auto;padding-right:4px;scrollbar-width:thin}
+  .inv-kicker{font:600 12px "Arial Narrow",sans-serif;letter-spacing:.32em;color:#37d6e8;text-transform:uppercase}
+  .inv-main h1{font:300 clamp(30px,4vw,46px) "Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:2px 0 4px}
+  .inv-sub{color:#c8d8da;font-size:13px;margin-bottom:10px}
+  .inv-sec{font:700 13px "Arial Narrow",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#9fdce6;margin:12px 0 6px;display:flex;justify-content:space-between}
+  .inv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .inv-slot{aspect-ratio:1;background:rgba(12,24,32,.72);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0}
+  .inv-slot .ic{font-size:clamp(20px,3vw,30px);line-height:1}
+  .inv-slot .nm{font-size:9.5px;line-height:1.05;text-align:center;text-transform:uppercase;letter-spacing:.04em}
+  .inv-slot .kg{font-size:9px;color:#f2b04a}
+  .inv-slot.empty{opacity:.38;border-style:dashed}
+  .inv-slot.sel{outline:2px solid #f2b04a;background:rgba(242,176,74,.22)}
+  .inv-slot.locked{border-color:#37d6e8}
+  .inv-bench{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .inv-bench .inv-slot{aspect-ratio:auto;min-height:62px}
+  .inv-weight{margin-top:10px;background:rgba(8,16,22,.72);border:1px solid rgba(255,255,255,.2);padding:8px 10px}
+  .inv-weight .m-track{height:8px;background:rgba(255,255,255,.18);margin-top:5px}
+  #invWeightFill{height:100%;background:#37d6e8;width:0}
+  .inv-actions{display:flex;gap:8px;margin-top:10px}
+  .inv-actions button{flex:1;min-height:44px;background:rgba(10,18,22,.72);border:1px solid rgba(255,255,255,.4);color:#fff;font:700 16px "Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  #packCloseBtn{background:#e8762c;border:none}
+  .inv-char{position:relative;touch-action:none;cursor:grab}
+  .inv-char:active{cursor:grabbing}
+  .inv-attrs{position:absolute;top:8px;right:2px;width:168px;background:rgba(8,16,22,.66);border:1px solid rgba(255,255,255,.22);padding:10px 12px;pointer-events:none}
+  .inv-attrs h2{font:300 24px "Segoe UI",sans-serif;margin:0 0 6px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+  .inv-attrs .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:4px 0;border-top:1px solid rgba(255,255,255,.14);color:#b9cdd0}
+  .inv-attrs .row b{color:#fff;text-align:right}
+  .inv-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(8,16,22,.66);padding:6px 14px;font-size:12.5px;color:#d8f4f8;pointer-events:none}
+  @media(max-height:520px){.inv-tabs{padding-top:22px}.inv-main h1{font-size:30px}.inv-bench .inv-slot{min-height:50px}.inv-attrs{transform:scale(.88);transform-origin:top right}}
   /* ---------- splash da logo ---------- */
   #splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 42%,#12303e 0%,#08161f 52%,#04090e 100%);transition:opacity .55s ease,transform .55s ease}
   #splash.done{opacity:0;pointer-events:none;transform:scale(1.045)}
@@ -284,17 +320,38 @@
   </div>
 </div>
 
-<div class="overlay hidden" id="packOverlay" role="dialog" aria-label="Mochila">
-  <div class="card">
-    <h1>🎒 Mochila</h1>
-    <div class="pack-row"><span>Entregador</span><b id="packName">Mabo</b></div>
-    <div class="pack-row"><span>Carga</span><b id="packCargo">—</b></div>
-    <div class="pack-row"><span>Capítulo</span><b id="packChapter">—</b></div>
-    <div class="pack-row"><span>Destino</span><b id="packDest">—</b></div>
-    <div class="pack-row"><span>♥ Curtidas</span><b id="packLikes">0</b></div>
-    <div class="pack-row"><span>Tempo · Quedas</span><b><span id="packTime">0:00</span> · <span id="packFalls">0</span></b></div>
-    <div class="meter"><div class="m-label"><span>Estado da carga</span><b id="cargoVal">100%</b></div><div class="m-track"><div class="m-fill" id="cargoFill"></div></div></div>
-    <button class="big-btn" id="packCloseBtn">Voltar</button>
+<div class="overlay hidden" id="packOverlay" role="dialog" aria-label="Mochila e inventário">
+  <div class="inv">
+    <nav class="inv-tabs" aria-label="Inventário">
+      <button class="inv-tab on">Inventário</button>
+      <button class="inv-tab" data-soon="Personagem">Personagem</button>
+      <button class="inv-tab" data-soon="Mapa">Mapa</button>
+      <button class="inv-tab" data-soon="Missões">Missões</button>
+    </nav>
+    <section class="inv-main">
+      <div class="inv-kicker">Equipamento · Encomendas</div>
+      <h1>Mochila</h1>
+      <div class="inv-sub" id="invSub">Toque num item do banquinho pra levar. Arraste ou toque em dois lugares pra reorganizar.</div>
+      <div class="inv-sec"><span>Na mochila</span><span id="invCount">0/12</span></div>
+      <div class="inv-grid" id="invGrid"></div>
+      <div class="inv-sec"><span>Banquinho — escolher levar</span></div>
+      <div class="inv-bench" id="invBench"></div>
+      <div class="inv-weight"><div class="m-label" style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase"><span>Peso da mochila</span><b id="invWeight">0 / 40 kg</b></div><div class="m-track"><div id="invWeightFill"></div></div></div>
+      <div class="inv-actions"><button id="invRemoveBtn">Tirar item</button><button id="packCloseBtn">Voltar</button></div>
+    </section>
+    <section class="inv-char" id="invChar" aria-label="Personagem. Arraste para rodar">
+      <div class="inv-attrs">
+        <h2 id="packName">Mabo</h2>
+        <div class="row"><span>Carga</span><b id="packCargo">—</b></div>
+        <div class="row"><span>Estado</span><b id="cargoVal">100%</b></div>
+        <div class="row"><span>Capítulo</span><b id="packChapter">—</b></div>
+        <div class="row"><span>Destino</span><b id="packDest">—</b></div>
+        <div class="row"><span>Fôlego</span><b id="invStamina">100%</b></div>
+        <div class="row"><span>♥ Curtidas</span><b id="packLikes">0</b></div>
+        <div class="row"><span>Tempo · Quedas</span><b><span id="packTime">0:00</span> · <span id="packFalls">0</span></b></div>
+      </div>
+      <div class="inv-hint">↔ arraste pra rodar o personagem</div>
+    </section>
   </div>
 </div>
 
@@ -1424,6 +1481,32 @@ var scanEye=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),
 scanHead.add(scanEye);
 
 
+
+/* equipamentos do inventário visíveis no personagem */
+var invGear={};
+(function buildInvGear(){
+  function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r||0.7,metalness:0.25});}
+  var ladder=new THREE.Group();
+  [-0.16,0.16].forEach(function(x){var rail=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,2.15,7),mat(0xb8c4c9,0.4));rail.position.x=x;ladder.add(rail);});
+  for(var i=0;i<7;i++){var rung=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.32,7),mat(0xe8762c,0.5));rung.rotation.z=Math.PI/2;rung.position.y=-0.9+i*0.3;ladder.add(rung);}
+  ladder.position.set(0.58,0.45,-0.34);ladder.rotation.z=0.06;torsoG.add(ladder);invGear.escada=ladder;
+  var rope=new THREE.Group();
+  for(var j=0;j<3;j++){var coil=new THREE.Mesh(new THREE.TorusGeometry(0.17-j*0.025,0.035,8,22),mat(0xc9a86a,0.9));coil.position.z=j*0.045;rope.add(coil);}
+  rope.position.set(-0.34,0.02,0.16);rope.rotation.y=0.5;torsoG.add(rope);invGear.corda=rope;
+  var mask=new THREE.Group();
+  var face=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12,0,Math.PI*1.15,Math.PI*0.28,Math.PI*0.52),mat(0x33424f,0.55));mask.add(face);
+  [-0.07,0.07].forEach(function(x){var eye=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),new THREE.MeshStandardMaterial({color:0x111,emissive:0x37d6e8,emissiveIntensity:1.6}));eye.position.set(x,0.03,0.145);mask.add(eye);});
+  var filter=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.065,0.09,12),mat(0xe8762c,0.6));filter.rotation.x=Math.PI/2;filter.position.set(0,-0.08,0.16);mask.add(filter);
+  mask.position.set(0,0.13,0.015);headG.add(mask);invGear.mascara=mask;
+  function sideBox(color,x,y,z,w,h,d){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,0.75));b.position.set(x,y,z);b.castShadow=true;torsoG.add(b);return b;}
+  invGear.cura=sideBox(0xf2f2f2,-0.36,0.34,0.02,0.2,0.26,0.14);
+  invGear.cantil=sideBox(0x37a6b8,0.36,0.08,0.14,0.15,0.3,0.15);
+  invGear.ferramenta=sideBox(0x8a5a34,-0.38,0.02,-0.12,0.16,0.42,0.16);
+  invGear.perdida=sideBox(0x7a6a52,0,1.72,-0.34,0.62,0.42,0.46);
+  invGear.encomenda=sideBox(0xe8762c,0.42,0.42,-0.3,0.34,0.42,0.34);
+  Object.keys(invGear).forEach(function(k){invGear[k].visible=false;});
+})();
+
 await stage(92);
 /* ================= Sombras da Chuva ================= */
 var shadows=[];
@@ -1650,7 +1733,7 @@ function resetDelivery(keepNumber){
   G.speed=0;G.lean=0;G.leanVel=0;G.falls=0;
   G.cargo=100;G.stamina=100;G.time=0;
   G.autoWalk=false;G.running=false;G.toastFlags={};
-  G.weight=ch.weight;
+  G.weight=ch.weight+(typeof invWeight==="function"?invWeight():0);
   var boxCount=G.weight>=90?5:G.weight>=70?5:G.weight>=50?4:3;
   cargoBoxes.forEach(function(b,i){var v=i<boxCount;b.visible=v;if(b.userData.strap)b.userData.strap.visible=v;});
   cargoG.scale.setScalar(0.92+G.weight/220);
@@ -1743,27 +1826,96 @@ function fall(){
   updateHUD();
 }
 
-/* ================= mochila ================= */
+/* ================= mochila / inventário ================= */
+var INV_CAP=40, INV_SLOTS=12;
+var INV_ITEMS=[
+ {id:"escada",icon:"🪜",name:"Escada",kg:6,desc:"Escalar lugares altos"},
+ {id:"corda",icon:"🧵",name:"Corda",kg:3,desc:"Descer e amarrar carga"},
+ {id:"mascara",icon:"😷",name:"Máscara",kg:1,desc:"Proteção reserva"},
+ {id:"cura",icon:"✚",name:"Cura",kg:1,desc:"Kit de emergência"},
+ {id:"cantil",icon:"💧",name:"Cantil",kg:2,desc:"Água limpa"},
+ {id:"ferramenta",icon:"🔧",name:"Ferramenta",kg:4,desc:"Consertos no caminho"},
+ {id:"perdida",icon:"📦",name:"Perdida",kg:8,desc:"Encomenda achada no caminho"},
+ {id:"encomenda",icon:"🎁",name:"Encomenda",kg:5,desc:"Entrega extra do banquinho"}
+];
+var invSlots=new Array(INV_SLOTS).fill(null), invSel=-1, invDrag=-1;
+try{
+  var savedInv=JSON.parse(localStorage.getItem("thevalley-inv")||"null");
+  if(Array.isArray(savedInv))savedInv.slice(0,INV_SLOTS).forEach(function(id,i){if(INV_ITEMS.some(function(x){return x.id===id;}))invSlots[i]=id;});
+}catch(e){}
+function invItem(id){return INV_ITEMS.filter(function(x){return x.id===id;})[0];}
+function invWeight(){return invSlots.reduce(function(a,id){return a+(id?invItem(id).kg:0);},0);}
+function invSave(){try{localStorage.setItem("thevalley-inv",JSON.stringify(invSlots));}catch(e){}}
+function invApply(){
+  var w=invWeight();
+  G.weight=chapter().weight+w;
+  Object.keys(invGear).forEach(function(k){invGear[k].visible=invSlots.indexOf(k)>=0;});
+  invSave();
+}
+function invRender(){
+  var grid=$("invGrid"),bench=$("invBench");grid.innerHTML="";bench.innerHTML="";
+  invSlots.forEach(function(id,i){
+    var b=document.createElement("button");
+    b.className="inv-slot"+(id?"":" empty")+(invSel===i?" sel":"");
+    b.draggable=!!id;b.dataset.slot=i;
+    b.innerHTML=id?'<span class="ic">'+invItem(id).icon+'</span><span class="nm">'+invItem(id).name+'</span><span class="kg">'+invItem(id).kg+' kg</span>':'<span class="ic">·</span><span class="nm">Vazio</span>';
+    b.setAttribute("aria-label",id?invItem(id).name+", "+invItem(id).kg+" quilos":"Lugar vazio");
+    b.addEventListener("click",function(){invSlotTap(i);});
+    b.addEventListener("dragstart",function(){invDrag=i;});
+    b.addEventListener("dragover",function(e){e.preventDefault();});
+    b.addEventListener("drop",function(e){e.preventDefault();if(invDrag>=0&&invDrag!==i){var t=invSlots[i];invSlots[i]=invSlots[invDrag];invSlots[invDrag]=t;invSel=i;invApply();invRender();refreshPack();}invDrag=-1;});
+    grid.appendChild(b);
+  });
+  INV_ITEMS.filter(function(x){return invSlots.indexOf(x.id)<0;}).forEach(function(x){
+    var b=document.createElement("button");b.className="inv-slot";
+    b.innerHTML='<span class="ic">'+x.icon+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg</span>';
+    b.setAttribute("aria-label","Levar "+x.name+", "+x.kg+" quilos. "+x.desc);
+    b.addEventListener("click",function(){
+      if(invWeight()+x.kg>INV_CAP){toast("Mochila cheia: máximo "+INV_CAP+" kg",true,2200);tone(220,0.18,"square",0.08);return;}
+      var free=invSlots.indexOf(null);
+      if(free<0){toast("Sem lugar na mochila",true,2200);return;}
+      invSlots[free]=x.id;invSel=free;invApply();invRender();refreshPack();tone(880,0.12,"sine",0.1);
+      $("invSub").textContent=x.name+" na mochila — olha no personagem. Arraste ele pra rodar.";
+    });
+    bench.appendChild(b);
+  });
+  if(!bench.children.length)bench.innerHTML='<div class="inv-sub">Banquinho vazio — tudo na mochila.</div>';
+  $("invCount").textContent=invSlots.filter(Boolean).length+"/"+INV_SLOTS;
+  $("invWeight").textContent=invWeight()+" / "+INV_CAP+" kg";
+  $("invWeightFill").style.width=Math.min(100,invWeight()/INV_CAP*100)+"%";
+  $("invWeightFill").style.background=invWeight()>INV_CAP*0.85?"#f2b04a":"#37d6e8";
+}
+function invSlotTap(i){
+  if(invSel>=0&&invSel!==i){
+    var t=invSlots[i];invSlots[i]=invSlots[invSel];invSlots[invSel]=t;invSel=i;
+    invApply();invRender();refreshPack();tone(660,0.1,"sine",0.08);return;
+  }
+  invSel=invSel===i?-1:i;
+  if(invSel>=0&&invSlots[i])$("invSub").textContent=invItem(invSlots[i]).name+": "+invItem(invSlots[i]).desc+". Toque noutro lugar pra trocar, ou Tire o item.";
+  invRender();
+}
 function refreshPack(){
   var ch=chapter();
   $("packName").textContent=boot.heroName||heroName;
-  $("packCargo").textContent=ch.cargo+" · "+G.weight+" kg";
+  $("packCargo").textContent=ch.cargo+" · "+ch.weight+" kg";
   $("packChapter").textContent=G.delivery+" de "+CHAPTERS.length;
   $("packDest").textContent=(G.to===TERM_B?"Terminal do Norte":"Abrigo do Sul")+" · "+Math.round(destDist())+" m";
   $("packLikes").textContent=G.likes;
   $("packTime").textContent=fmtTime(G.time);
   $("packFalls").textContent=G.falls;
+  $("invStamina").textContent=Math.round(G.stamina)+"%";
   updateHUD();
 }
 function openPack(){
   if(G.state!=="playing"&&G.state!=="fallen")return;
   G.packReturn=G.state;
   G.state="backpack";
+  G.invYaw=G.heading+2.65;
   document.body.classList.add("pack");
-  refreshPack();
+  invApply();invRender();refreshPack();
   $("packOverlay").classList.remove("hidden");
   ensureAudio();tone(740,0.14,"sine",0.12);
-  speak("Mochila. Carga: "+chapter().cargo+", "+G.weight+" quilos. Estado da carga: "+Math.round(G.cargo)+" por cento. Faltam "+Math.round(destDist())+" metros.");
+  speak("Mochila. Peso "+invWeight()+" de "+INV_CAP+" quilos. Carga: "+chapter().cargo+". Faltam "+Math.round(destDist())+" metros.");
 }
 function closePack(){
   if(G.state!=="backpack")return;
@@ -1772,6 +1924,19 @@ function closePack(){
   $("packOverlay").classList.add("hidden");
   tone(560,0.12,"sine",0.1);
 }
+$("invRemoveBtn").addEventListener("click",function(){
+  if(invSel<0||!invSlots[invSel]){toast("Toque num item da mochila primeiro",false,2000);return;}
+  invSlots[invSel]=null;invSel=-1;invApply();invRender();refreshPack();tone(440,0.12,"sine",0.08);
+});
+document.querySelectorAll(".inv-tab[data-soon]").forEach(function(t){
+  t.addEventListener("click",function(){toast(t.dataset.soon+" vem depois — inventário agora",false,2000);});
+});
+(function invRotate(){
+  var el=$("invChar"),drag=null;
+  el.addEventListener("pointerdown",function(e){drag={id:e.pointerId,x:e.clientX};el.setPointerCapture(e.pointerId);});
+  el.addEventListener("pointermove",function(e){if(drag&&e.pointerId===drag.id){G.invYaw=(G.invYaw||G.heading)+(e.clientX-drag.x)*0.012;drag.x=e.clientX;}});
+  ["pointerup","pointercancel"].forEach(function(ev){el.addEventListener(ev,function(){drag=null;});});
+})();
 
 /* ================= input ================= */
 var keys={},joy={x:0,y:0,active:false,id:null};
@@ -1918,8 +2083,7 @@ window.addEventListener("resize",function(){
 function updateHUD(){
   $("distVal").textContent=Math.round(destDist())+" m";
   $("cargoVal").textContent=Math.round(G.cargo)+"%";
-  $("cargoFill").style.width=G.cargo+"%";
-  $("cargoFill").style.background=G.cargo>55?"#37d6e8":G.cargo>28?"#f2b04a":"#e5484d";
+  if($("cargoFill")){$("cargoFill").style.width=G.cargo+"%";$("cargoFill").style.background=G.cargo>55?"#37d6e8":G.cargo>28?"#f2b04a":"#e5484d";}
   $("staminaVal").textContent=Math.round(G.stamina)+"%";
   $("staminaFill").style.width=G.stamina+"%";
   $("balanceNeedle").style.left=(50+clamp(G.lean,-1,1)*48)+"%";
@@ -2185,7 +2349,7 @@ function step(dt){
   groundY=groundHeightAt(G.pos.x,G.pos.z);
   var bob=Math.abs(Math.sin(G.walkPhase))*0.07*clamp(G.speed/5,0,1.4);
   porter.position.set(G.pos.x,groundY+bob,G.pos.z);
-  porter.rotation.y=G.heading;
+  porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
   var fallTilt=G.state==="fallen"?-1.32:0;
   body.rotation.x=lerp(body.rotation.x,fallTilt+clamp(G.speed*0.016,0,0.14),1-Math.exp(-dt*7));
   body.rotation.z=lerp(body.rotation.z,-clamp(G.lean,-1.15,1.15)*0.52,1-Math.exp(-dt*9));
@@ -2213,7 +2377,12 @@ function step(dt){
   scanEye.material.emissiveIntensity=2.2+Math.sin(elapsed*6)*1.2;
 
   /* --- camera --- */
-  if(G.state==="menu"||G.state==="chapter"){
+  if(G.state==="backpack"){
+    var bx=G.pos.x+Math.sin(G.heading+0.65)*7.6,bz=G.pos.z+Math.cos(G.heading+0.65)*7.6;
+    var by=Math.max(groundY+3.0,terrainH(bx,bz)+1.8);
+    camera.position.lerp(camTarget.set(bx,by,bz),1-Math.exp(-dt*6));
+    camera.setViewOffset(window.innerWidth,window.innerHeight,-window.innerWidth*0.24,0,window.innerWidth,window.innerHeight);camera.lookAt(G.pos.x,groundY+1.45,G.pos.z);
+  }else if(G.state==="menu"||G.state==="chapter"){camera.clearViewOffset();
     var sway=Math.sin(elapsed*0.16)*0.42;
     var back=G.heading+Math.PI+sway;
     var mx=G.pos.x+Math.sin(back)*10.5,mz=G.pos.z+Math.cos(back)*10.5;
@@ -2224,6 +2393,7 @@ function step(dt){
     if(moving&&now-G.lastDrag>2.2&&iv.mag<0.12||moving&&now-G.lastDrag>4){
       G.camYaw=angLerp(G.camYaw,G.heading,1-Math.exp(-dt*0.85));
     }
+    camera.clearViewOffset();
     var portrait=window.innerHeight>window.innerWidth;
     var dist=G.camDist*(portrait?1.22:1);
     var cx=G.pos.x-Math.sin(G.camYaw)*Math.cos(G.camPitch)*dist;
@@ -2313,9 +2483,10 @@ function frame(now){
     var b=$("errBox");b.style.display="block";b.textContent="Erro: "+err.message;
   }
 }
+window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,invSlots:invSlots};
 resetDelivery();
 porter.position.set(G.pos.x,terrainH(G.pos.x,G.pos.z),G.pos.z);
-porter.rotation.y=G.heading;
+porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
 camera.position.set(G.pos.x+10,terrainH(G.pos.x,G.pos.z)+5,G.pos.z+10);
 updateHUD();
 await stage(98);
