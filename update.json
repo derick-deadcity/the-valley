@@ -1,7 +1,7 @@
 {
-  "version": 7,
-  "versionName": "7.0",
+  "version": 10,
+  "versionName": "10.0",
   "url": "index.html",
-  "sha256": "c7294c4b3c67c1d99a70874457e4551471b42b7ec8aeae738ad55b280de43234",
-  "notes": "The Valley versao 7: inventario/mochila com personagem rodavel, grade de equipamentos e encomendas, peso ate 40 kg e reorganizar itens."
+  "sha256": "e87163853afb7f34fbee80f4e6dd79a1368347c1329386292d74a7e37a931d7b",
+  "notes": "The Valley versao 10: jogo todo em cinza escuro azul tecnologia com letras brancas - menu, HUD, inventario, capitulo, entrega/final, botoes e atmosfera do vale."
 }

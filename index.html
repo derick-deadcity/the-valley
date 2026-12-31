@@ -172,6 +172,50 @@
   .inv-attrs .row b{color:#fff;text-align:right}
   .inv-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(8,16,22,.66);padding:6px 14px;font-size:12.5px;color:#d8f4f8;pointer-events:none}
   @media(max-height:520px){.inv-tabs{padding-top:22px}.inv-main h1{font-size:30px}.inv-bench .inv-slot{min-height:50px}.inv-attrs{transform:scale(.88);transform-origin:top right}}
+  /* ---------- icones desenhados (SVG com gradiente/sombra, sem emoji) ---------- */
+  .ic3d{display:inline-block;vertical-align:-.14em;flex:none}
+  .icon-btn .ic3d{width:23px;height:23px}
+  #packBtn .ic3d{width:21px;height:21px;margin-right:6px}
+  .ctl-btn .ic3d{width:17px;height:17px;margin-right:6px}
+  .ctl-btn.balance-btn .ic3d{width:30px;height:30px;margin-right:0}
+  .ghost-btn .ic3d{width:20px;height:20px;margin-right:7px}
+  .menu-hint .ic3d{width:15px;height:15px;margin:0 1px}
+  .obj-dist .ic3d{width:13px;height:13px}
+  #compassMark .ic3d{width:15px;height:15px}
+  .inv-attrs .ic3d{width:14px;height:14px;margin-right:4px}
+  .inv-hint .ic3d{width:17px;height:17px;margin-right:6px}
+  .inv-slot .ic{width:clamp(36px,4.8vw,48px);height:clamp(36px,4.8vw,48px);line-height:0;filter:drop-shadow(0 3px 3px rgba(20,34,44,.35))}
+  .inv-slot .ic svg{width:100%;height:100%;display:block}
+  .inv-slot.empty .ic{opacity:.55;filter:none}
+  /* ---------- inventario: tela separada, cinza escuro azul tecnologia, letras brancas ---------- */
+  body.pack #objective,body.pack #compass,body.pack #topRight,body.pack #radio,body.pack #contextHint,body.pack #vignette,body.pack #hurt{display:none}
+  #packOverlay{background:linear-gradient(105deg,rgba(6,15,24,.96) 0%,rgba(10,24,38,.88) 52%,rgba(8,20,32,.42) 82%,rgba(6,14,22,.72) 100%);backdrop-filter:none;color:#ffffff}
+  #packOverlay .inv{grid-template-columns:118px minmax(330px,46vw) 1fr}
+  .inv-tab{background:rgba(18,36,52,.82);border:1px solid rgba(92,196,226,.28);border-left:3px solid transparent;color:#d7e8f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .inv-tab.on{background:linear-gradient(90deg,rgba(23,91,122,.95),rgba(16,52,78,.95));color:#ffffff;border-left-color:#37d6e8;box-shadow:0 0 18px rgba(55,214,232,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+  .inv-main{background:linear-gradient(160deg,rgba(17,34,50,.94),rgba(10,22,34,.92));border:1px solid rgba(92,196,226,.34);box-shadow:0 14px 42px rgba(0,0,0,.55),0 0 28px rgba(55,214,232,.12),inset 0 1px 0 rgba(255,255,255,.08);padding:14px 16px;color:#ffffff}
+  .inv-kicker{color:#37d6e8}
+  .inv-main h1{color:#ffffff;text-shadow:0 0 18px rgba(55,214,232,.35)}
+  .inv-sub{color:#d7e8f2}
+  .inv-sec{color:#8fe3f2}
+  .inv-sec span,.inv-sec b{color:#ffffff}
+  .inv-slot{background:linear-gradient(160deg,#1d364c,#101f30);border:1px solid rgba(92,196,226,.38);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.38)}
+  .inv-slot .nm{color:#ffffff}
+  .inv-slot .kg{color:#8fe3f2;font-weight:700}
+  .inv-slot.empty{opacity:.82;background:rgba(16,32,47,.55);border-color:rgba(92,196,226,.22);box-shadow:none;color:#d7e8f2}
+  .inv-slot.sel{outline:2px solid #37d6e8;background:linear-gradient(160deg,#175b7a,#123a56);box-shadow:0 0 18px rgba(55,214,232,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+  .inv-weight{background:rgba(13,29,44,.92);border:1px solid rgba(92,196,226,.32);color:#ffffff}
+  .inv-weight .m-label,.inv-weight .m-label span,.inv-weight .m-label b{color:#ffffff}
+  .inv-weight .m-track{background:rgba(255,255,255,.16)}
+  #invWeightFill{background:linear-gradient(90deg,#1b9fc4,#37d6e8);box-shadow:0 0 12px rgba(55,214,232,.65)}
+  .inv-actions button{background:linear-gradient(160deg,#1d364c,#101f30);border:1px solid rgba(92,196,226,.45);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  #packCloseBtn{background:linear-gradient(160deg,#1783a8,#0d4f73);border:1px solid rgba(143,227,242,.65);color:#ffffff;box-shadow:0 0 18px rgba(55,214,232,.35)}
+  .inv-attrs{background:linear-gradient(160deg,rgba(17,34,50,.92),rgba(10,22,34,.90));border:1px solid rgba(92,196,226,.36);color:#ffffff;box-shadow:0 12px 32px rgba(0,0,0,.5),0 0 22px rgba(55,214,232,.14)}
+  .inv-attrs h2{color:#ffffff}
+  .inv-attrs .row{border-top-color:rgba(143,227,242,.20);color:#d7e8f2}
+  .inv-attrs .row span{color:#d7e8f2}
+  .inv-attrs .row b{color:#ffffff}
+  .inv-hint{background:rgba(10,24,38,.90);border:1px solid rgba(92,196,226,.38);color:#ffffff;box-shadow:0 0 18px rgba(55,214,232,.22)}
   /* ---------- splash da logo ---------- */
   #splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 42%,#12303e 0%,#08161f 52%,#04090e 100%);transition:opacity .55s ease,transform .55s ease}
   #splash.done{opacity:0;pointer-events:none;transform:scale(1.045)}
@@ -229,9 +273,114 @@
     #menuOverlay .big-btn{min-height:52px;font-size:21px;white-space:nowrap}
     #menuOverlay .ghost-btn{min-height:42px;font-size:16px;white-space:nowrap}
   }
+
+  /* ---------- TEMA DO JOGO TODO: cinza escuro azul tecnologia, letras brancas ---------- */
+  :root{--tech-bg:#0a1622;--tech-panel:rgba(13,29,44,.92);--tech-panel2:rgba(17,34,50,.94);--tech-line:rgba(92,196,226,.42);--tech-cyan:#37d6e8;--tech-soft:#8fe3f2;--tech-text:#ffffff;--tech-muted:#d7e8f2}
+  html,body{background:#0a1622;color:#ffffff}
+  #objective,#compass .c-track,.icon-btn,#toast,#radio,#contextHint,.ctl-btn,#joyBase{
+    background:linear-gradient(160deg,rgba(23,46,66,.92),rgba(10,24,38,.90));
+    border-color:var(--tech-line);color:#ffffff;
+    box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 18px rgba(55,214,232,.14),inset 0 1px 0 rgba(255,255,255,.10)}
+  #objective{border-left:3px solid var(--tech-cyan)}
+  #objective .obj-label,.name-field label,.card .kicker,#radio .r-who{color:var(--tech-soft)}
+  #objective .obj-main,#objective .obj-dist,#objective .obj-dist b,.meter .m-label,.meter .m-label b,
+  #compass .c-card,#toast,#radio .r-text,#contextHint,.ctl-btn,.icon-btn{color:#ffffff}
+  .meter .m-track{background:rgba(255,255,255,.16)}
+  .meter .m-fill,#staminaFill{background:linear-gradient(90deg,#1b9fc4,#37d6e8);box-shadow:0 0 12px rgba(55,214,232,.65)}
+  #compass .c-ticks{background:repeating-linear-gradient(90deg,rgba(143,227,242,.55) 0 1px,transparent 1px 34px)}
+  #compass .c-center{background:#ffffff;box-shadow:0 0 8px rgba(55,214,232,.9)}
+  .icon-btn:active,.ctl-btn:active,.ctl-btn.on,#walkBtn.on,#crouchBtn.on{
+    background:linear-gradient(160deg,rgba(23,131,168,.95),rgba(13,79,115,.95));
+    border-color:var(--tech-soft);color:#ffffff;box-shadow:0 0 20px rgba(55,214,232,.42)}
+  #joyBase{border-color:rgba(92,196,226,.55)}
+  #joyBase .joy-ring{border-color:rgba(143,227,242,.38)}
+  #joyKnob{background:radial-gradient(circle at 35% 30%,#ffffff,#8fe3f2 48%,#1783a8 100%);border-color:rgba(143,227,242,.8);box-shadow:0 4px 16px rgba(0,0,0,.55),0 0 18px rgba(55,214,232,.45)}
+  #balance .b-label{color:#ffffff}
+  #balance .b-track{border-color:var(--tech-line);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 16px rgba(55,214,232,.18)}
+  #toast.warn{border-color:rgba(255,122,114,.75);color:#ffffff}
+  #radio{border-left:4px solid var(--tech-cyan)}
+  #contextHint{border-color:var(--tech-line)}
+  #vignette{background:radial-gradient(ellipse at center,transparent 55%,rgba(4,12,20,.55) 100%)}
+  /* menu principal */
+  #menuOverlay{background:linear-gradient(90deg,rgba(6,15,24,.92) 0%,rgba(10,24,38,.72) 42%,rgba(8,20,32,.10) 78%),linear-gradient(0deg,rgba(6,14,22,.72) 0%,rgba(6,14,22,0) 48%);color:#ffffff}
+  .menu-title{color:#ffffff;text-shadow:0 0 22px rgba(55,214,232,.38),0 2px 18px rgba(0,0,0,.75)}
+  .menu-title b{color:#ffffff}
+  .menu-sub,.menu-hint,#menuOverlay .menu-hint{color:var(--tech-muted)}
+  #menuOverlay .name-field label{color:var(--tech-soft)}
+  #menuOverlay .name-field input{background:rgba(13,29,44,.88);border:1px solid var(--tech-line);border-bottom:2px solid var(--tech-cyan);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.35)}
+  #menuOverlay .name-field input:focus{background:rgba(17,42,62,.95);border-color:var(--tech-soft);box-shadow:0 0 0 3px rgba(55,214,232,.28),0 0 20px rgba(55,214,232,.30)}
+  .menu-opt{color:var(--tech-muted);border-left:3px solid transparent}
+  .menu-opt.selected,.menu-opt:hover,.menu-opt:focus-visible{background:linear-gradient(90deg,rgba(23,91,122,.95),rgba(16,52,78,.72));color:#ffffff;border-left-color:var(--tech-cyan);box-shadow:0 0 20px rgba(55,214,232,.28)}
+  /* capitulo, final/entrega e cartoes */
+  .overlay{color:#ffffff}
+  .card,.card p,.card h1{color:#ffffff}
+  .card p{color:var(--tech-muted)}
+  #chapterOverlay{background:linear-gradient(180deg,rgba(6,15,24,.48),rgba(6,15,24,.86));backdrop-filter:blur(3px)}
+  #chapterOverlay .card,#deliveredOverlay .card{
+    background:linear-gradient(160deg,rgba(17,34,50,.96),rgba(10,22,34,.95));
+    border:1px solid var(--tech-line);padding:26px 28px 24px;color:#ffffff;
+    box-shadow:0 18px 52px rgba(0,0,0,.62),0 0 32px rgba(55,214,232,.16),inset 0 1px 0 rgba(255,255,255,.09)}
+  #deliveredOverlay{background:rgba(6,15,24,.68);backdrop-filter:blur(4px)}
+  #chapterCargo span{background:rgba(23,91,122,.42);border-color:var(--tech-line);color:#ffffff}
+  .story-quote{border-left:3px solid var(--tech-cyan);color:#ffffff!important}
+  #grade{color:#ffffff;text-shadow:0 0 42px rgba(55,214,232,.85)}
+  .stats div{background:linear-gradient(160deg,#1d364c,#101f30);border-color:var(--tech-line);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  .stats .s-val{color:#ffffff}
+  .stats .s-lab{color:var(--tech-soft)}
+  /* botoes de todas as telas */
+  .big-btn{background:linear-gradient(160deg,#1783a8,#0d4f73);border:1px solid rgba(143,227,242,.65);color:#ffffff;box-shadow:0 0 22px rgba(55,214,232,.38),inset 0 1px 0 rgba(255,255,255,.16)}
+  .big-btn:active{background:linear-gradient(160deg,#1b9fc4,#12658c)}
+  .ghost-btn{background:linear-gradient(160deg,#1d364c,#101f30);border:1px solid var(--tech-line);color:#ffffff;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  .ghost-btn:active{background:linear-gradient(160deg,#175b7a,#123a56)}
+  .name-field input{background:rgba(13,29,44,.92);border-color:var(--tech-line);color:#ffffff}
+  /* splash no mesmo tema */
+  #splash{background:radial-gradient(ellipse at 50% 42%,#173a52 0%,#0b1e30 52%,#050e18 100%);color:#ffffff}
+  .splash-ring.r2{border-color:rgba(92,196,226,.45)}
+  .splash-hint{color:#ffffff}
+  #errBox{background:#2a1218;border:1px solid rgba(255,122,114,.6);color:#ffffff}
+
 </style>
 </head>
 <body class="menu">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0aa6a"/><stop offset=".5" stop-color="#b97c3e"/><stop offset="1" stop-color="#7d4f22"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset=".55" stop-color="#e8762c"/><stop offset="1" stop-color="#b34e12"/></linearGradient>
+<linearGradient id="gRope" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd3a0"/><stop offset=".55" stop-color="#c9a86a"/><stop offset="1" stop-color="#8f6f38"/></linearGradient>
+<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f6f8"/><stop offset=".45" stop-color="#aebbc2"/><stop offset=".75" stop-color="#6d7d87"/><stop offset="1" stop-color="#c7d2d8"/></linearGradient>
+<linearGradient id="gMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b7182"/><stop offset=".55" stop-color="#33424f"/><stop offset="1" stop-color="#1c2831"/></linearGradient>
+<radialGradient id="gGlass" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#d9fbff"/><stop offset=".45" stop-color="#37d6e8"/><stop offset="1" stop-color="#0d5a6e"/></radialGradient>
+<linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d4d8"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a72"/><stop offset="1" stop-color="#c1272d"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fe3f2"/><stop offset=".45" stop-color="#2e9db8"/><stop offset="1" stop-color="#14586e"/></linearGradient>
+<linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b98a"/><stop offset="1" stop-color="#a37c4c"/></linearGradient>
+<linearGradient id="gCardSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b28d5c"/><stop offset="1" stop-color="#7d5c34"/></linearGradient>
+<linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3b2"/><stop offset="1" stop-color="#1d6e63"/></linearGradient>
+<linearGradient id="gTealSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e8f80"/><stop offset="1" stop-color="#144f47"/></linearGradient>
+<linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5f0fb"/><stop offset="1" stop-color="#1293ad"/></linearGradient>
+<linearGradient id="gPack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d84a6"/><stop offset="1" stop-color="#2e4a63"/></linearGradient>
+</defs>
+<symbol id="ic-escada" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="17" ry="4" fill="rgba(20,34,44,.25)"/><polygon points="21,5 27,3 25,56 19,57" fill="url(#gWood)"/><polygon points="37,3 43,5 45,57 39,56" fill="url(#gWood)"/><g fill="url(#gOrange)" stroke="#8a3b12" stroke-width="1"><polygon points="22,13 42,13 42,18 22,18"/><polygon points="21,24 43,24 43,29 21,29"/><polygon points="21,35 43,35 43,40 21,40"/><polygon points="20,46 44,46 44,51 20,51"/></g><g fill="rgba(255,255,255,.45)"><rect x="23" y="13" width="18" height="1.6"/><rect x="22" y="24" width="20" height="1.6"/><rect x="22" y="35" width="20" height="1.6"/></g></symbol>
+<symbol id="ic-corda" viewBox="0 0 64 64"><ellipse cx="30" cy="57" rx="18" ry="4" fill="rgba(20,34,44,.25)"/><g fill="none" stroke="url(#gRope)" stroke-width="6"><ellipse cx="30" cy="34" rx="19" ry="17"/><ellipse cx="30" cy="34" rx="12" ry="10.5"/><ellipse cx="30" cy="34" rx="5.5" ry="4.5"/></g><g fill="none" stroke="#7d5c2a" stroke-width="1.6" stroke-dasharray="3 4" opacity=".65"><ellipse cx="30" cy="34" rx="19" ry="17"/><ellipse cx="30" cy="34" rx="12" ry="10.5"/></g><path d="M46 44 C54 48 56 54 50 58" fill="none" stroke="url(#gRope)" stroke-width="5" stroke-linecap="round"/><circle cx="49" cy="58" r="3.4" fill="none" stroke="url(#gMetal)" stroke-width="2.6"/></symbol>
+<symbol id="ic-mascara" viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="16" ry="3.6" fill="rgba(20,34,44,.25)"/><path d="M14 18 L4 12 M50 18 L60 12 M13 38 L4 44 M51 38 L60 44" stroke="#22303a" stroke-width="4" stroke-linecap="round"/><path d="M32 5 C45 5 52 14 52 28 C52 44 44 56 32 56 C20 56 12 44 12 28 C12 14 19 5 32 5 Z" fill="url(#gMask)" stroke="#141e26" stroke-width="1.6"/><path d="M20 12 C25 8 39 8 44 12" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="27" r="7.5" fill="url(#gGlass)" stroke="#10181f" stroke-width="2.4"/><circle cx="41" cy="27" r="7.5" fill="url(#gGlass)" stroke="#10181f" stroke-width="2.4"/><circle cx="20.5" cy="24" r="2" fill="#fff" opacity=".9"/><circle cx="38.5" cy="24" r="2" fill="#fff" opacity=".9"/><rect x="24" y="40" width="16" height="13" rx="4" fill="url(#gOrange)" stroke="#7d3c0d" stroke-width="1.6"/><path d="M27 44 h10 M27 48 h10" stroke="#7d3c0d" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-cura" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="19" ry="4" fill="rgba(20,34,44,.25)"/><path d="M24 20 C24 11 40 11 40 20" fill="none" stroke="#5b6b74" stroke-width="4"/><polygon points="12,24 20,16 52,16 44,24" fill="#eef3f4" stroke="#8a9aa2"/><polygon points="44,24 52,16 52,46 44,54" fill="#aebcc1" stroke="#8a9aa2"/><rect x="12" y="24" width="32" height="30" rx="3" fill="url(#gWhite)" stroke="#8a9aa2" stroke-width="1.6"/><path d="M24 31 h8 v6 h7 v8 h-7 v6 h-8 v-6 h-7 v-8 h7 Z" fill="url(#gRed)"/><rect x="12" y="24" width="32" height="4" fill="rgba(255,255,255,.65)"/></symbol>
+<symbol id="ic-cantil" viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="15" ry="3.6" fill="rgba(20,34,44,.25)"/><path d="M20 16 C10 24 12 42 18 52" fill="none" stroke="#7d4f22" stroke-width="3.4"/><rect x="26" y="5" width="12" height="8" rx="2" fill="url(#gOrange)" stroke="#7d3c0d"/><path d="M25 13 h14 l3 7 c4 4 5 8 5 14 v14 c0 5-4 8-9 8 h-12 c-5 0-9-3-9-8 v-14 c0-6 1-10 5-14 Z" fill="url(#gBlue)" stroke="#0e4256" stroke-width="1.6"/><rect x="22" y="20" width="5" height="30" rx="2.5" fill="rgba(255,255,255,.55)"/><rect x="17" y="38" width="30" height="9" fill="rgba(10,40,54,.35)"/><path d="M32 40 c3 4 4 6 0 7 c-4-1-3-3 0-7" fill="#d9fbff"/></symbol>
+<symbol id="ic-ferramenta" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="18" ry="4" fill="rgba(20,34,44,.25)"/><g transform="rotate(38 32 32)"><path d="M32 4 a11 11 0 1 0 8 19 L36 19 a6 6 0 1 1-8-8 Z" fill="url(#gMetal)" stroke="#46545e" stroke-width="1.8"/><rect x="27.5" y="22" width="9" height="34" rx="4.5" fill="url(#gMetal)" stroke="#46545e" stroke-width="1.8"/><rect x="29.6" y="25" width="2.4" height="27" rx="1.2" fill="rgba(255,255,255,.7)"/><circle cx="32" cy="50" r="2.6" fill="#46545e"/></g><polygon points="50,44 56,47.5 56,54.5 50,58 44,54.5 44,47.5" fill="url(#gOrange)" stroke="#7d3c0d" stroke-width="1.4"/><circle cx="50" cy="51" r="3" fill="#5b3410"/></symbol>
+<symbol id="ic-perdida" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="20" ry="4" fill="rgba(20,34,44,.25)"/><polygon points="10,24 20,14 54,14 44,24" fill="#e2c491" stroke="#7d5c34" stroke-width="1.5"/><polygon points="44,24 54,14 54,44 44,54" fill="url(#gCardSide)" stroke="#7d5c34" stroke-width="1.5"/><rect x="10" y="24" width="34" height="30" fill="url(#gCard)" stroke="#7d5c34" stroke-width="1.5"/><rect x="24" y="14" width="7" height="40" fill="rgba(122,84,40,.55)"/><polygon points="24,14 31,14 38,24 31,24" fill="rgba(122,84,40,.45)"/><rect x="13" y="31" width="17" height="13" fill="#f4efe2" stroke="#8a6a3e"/><path d="M15.5 35 h12 M15.5 39 h9" stroke="#7d6a4a" stroke-width="1.8"/><path d="M10 49 l10-4 8 5 16-3 v7 H10 Z" fill="rgba(232,118,44,.75)"/></symbol>
+<symbol id="ic-encomenda" viewBox="0 0 64 64"><ellipse cx="32" cy="57" rx="20" ry="4" fill="rgba(20,34,44,.25)"/><polygon points="10,24 20,14 54,14 44,24" fill="#63cdbc" stroke="#144f47" stroke-width="1.5"/><polygon points="44,24 54,14 54,44 44,54" fill="url(#gTealSide)" stroke="#144f47" stroke-width="1.5"/><rect x="10" y="24" width="34" height="30" fill="url(#gTeal)" stroke="#144f47" stroke-width="1.5"/><rect x="24" y="14" width="7" height="40" fill="url(#gOrange)"/><polygon points="24,14 31,14 38,24 31,24" fill="#f08a3c"/><rect x="10" y="35" width="34" height="6" fill="url(#gOrange)" opacity=".92"/><rect x="13" y="26" width="15" height="8" fill="#f7fbfb"/><path d="M15 29 h11 M15 32 h8" stroke="#4a6a72" stroke-width="1.6"/><circle cx="49" cy="32" r="4.6" fill="#f2b04a" stroke="#8a5a10" stroke-width="1.3"/></symbol>
+<symbol id="ic-mochila" viewBox="0 0 64 64"><path d="M24 12 C24 5 40 5 40 12" fill="none" stroke="#22303a" stroke-width="4"/><path d="M16 22 C16 13 23 9 32 9 C41 9 48 13 48 22 V50 C48 56 44 59 38 59 H26 C20 59 16 56 16 50 Z" fill="url(#gPack)" stroke="#16242e" stroke-width="1.8"/><path d="M16 24 C24 30 40 30 48 24 V34 C40 40 24 40 16 34 Z" fill="url(#gOrange)"/><rect x="23" y="40" width="18" height="14" rx="3" fill="#223c52" stroke="#101c26"/><rect x="23" y="44" width="18" height="3" fill="#37d6e8"/><rect x="20" y="16" width="4" height="34" rx="2" fill="rgba(255,255,255,.35)"/></symbol>
+<symbol id="ic-voz" viewBox="0 0 64 64"><rect x="25" y="5" width="14" height="28" rx="7" fill="url(#gCyan)" stroke="#0d5a6e" stroke-width="1.8"/><path d="M28 13 h8 M28 19 h8 M28 25 h8" stroke="#0d5a6e" stroke-width="2" stroke-linecap="round"/><path d="M17 27 a15 15 0 0 0 30 0" fill="none" stroke="#dfe9ec" stroke-width="4" stroke-linecap="round"/><path d="M32 42 v9 M22 56 h20" stroke="#dfe9ec" stroke-width="4" stroke-linecap="round"/><path d="M50 16 a13 13 0 0 1 0 18 M56 11 a20 20 0 0 1 0 28" fill="none" stroke="#f2b04a" stroke-width="3.4" stroke-linecap="round"/></symbol>
+<symbol id="ic-som" viewBox="0 0 64 64"><polygon points="8,26 20,26 36,12 36,52 20,38 8,38" fill="url(#gCyan)" stroke="#0d5a6e" stroke-width="1.8"/><path d="M43 22 a15 15 0 0 1 0 20 M50 15 a24 24 0 0 1 0 34" fill="none" stroke="#f2b04a" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="ic-restart" viewBox="0 0 64 64"><path d="M50 20 A20 20 0 1 0 54 38" fill="none" stroke="url(#gCyan)" stroke-width="6" stroke-linecap="round"/><polygon points="50,6 60,20 44,22" fill="url(#gOrange)"/></symbol>
+<symbol id="ic-play" viewBox="0 0 64 64"><polygon points="20,12 52,32 20,52" fill="url(#gCyan)" stroke="#0d5a6e" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="ic-stop" viewBox="0 0 64 64"><rect x="17" y="17" width="30" height="30" rx="4" fill="url(#gOrange)" stroke="#7d3c0d" stroke-width="2"/></symbol>
+<symbol id="ic-chevL" viewBox="0 0 64 64"><path d="M42 12 L20 32 L42 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 12 L20 32 L42 52" fill="none" stroke="#37d6e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-chevR" viewBox="0 0 64 64"><path d="M22 12 L44 32 L22 52" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12 L44 32 L22 52" fill="none" stroke="#37d6e8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 64 64"><path d="M32 55 C12 40 7 28 12 18 C16 10 27 10 32 19 C37 10 48 10 52 18 C57 28 52 40 32 55 Z" fill="url(#gRed)" stroke="#7d161c" stroke-width="2"/><ellipse cx="22" cy="21" rx="5" ry="3.4" fill="rgba(255,255,255,.65)" transform="rotate(-24 22 21)"/></symbol>
+<symbol id="ic-rotate" viewBox="0 0 64 64"><path d="M14 24 A19 19 0 0 1 46 17" fill="none" stroke="#37d6e8" stroke-width="5" stroke-linecap="round"/><polygon points="48,7 52,20 39,19" fill="#f2b04a"/><path d="M50 40 A19 19 0 0 1 18 47" fill="none" stroke="#37d6e8" stroke-width="5" stroke-linecap="round"/><polygon points="16,57 12,44 25,45" fill="#f2b04a"/></symbol>
+<symbol id="ic-marca" viewBox="0 0 64 64"><polygon points="32,6 54,32 32,58 10,32" fill="url(#gCyan)" stroke="#0d5a6e" stroke-width="2"/><polygon points="32,18 43,32 32,46 21,32" fill="rgba(255,255,255,.55)"/></symbol>
+<symbol id="ic-vazio" viewBox="0 0 64 64"><rect x="13" y="13" width="38" height="38" rx="6" fill="none" stroke="#7d8f99" stroke-width="2.6" stroke-dasharray="6 5"/><circle cx="32" cy="32" r="3" fill="#9db2bc"/></symbol>
+</svg>
+
 <div id="scene" aria-label="Mundo aberto 3D: entregador com carga nas costas atravessando vale com rio e chuva"></div>
 <div id="vignette"></div>
 <div id="hurt"></div>
@@ -239,20 +388,20 @@
 
 <div class="hud" id="objective">
   <div class="obj-main">Terminal do Norte</div>
-  <div class="obj-dist">◆ <b id="distVal">— m</b></div>
+  <div class="obj-dist"><svg class="ic3d" aria-hidden="true"><use href="#ic-marca"/></svg> <b id="distVal">— m</b></div>
   <div class="meter"><div class="m-label"><span>Fôlego</span><b id="staminaVal">100%</b></div><div class="m-track"><div class="m-fill" id="staminaFill"></div></div></div>
 </div>
 
 <div class="hud" id="compass" aria-hidden="true">
-  <div class="c-track"><div class="c-ticks"></div><div class="c-center"></div><div id="compassMark">◆</div></div>
+  <div class="c-track"><div class="c-ticks"></div><div class="c-center"></div><div id="compassMark"><svg class="ic3d" aria-hidden="true"><use href="#ic-marca"/></svg></div></div>
   <div class="c-card" id="compassCard">N</div>
 </div>
 
 <div class="hud" id="topRight">
-  <button class="icon-btn" id="packBtn" aria-label="Abrir mochila: carga e itens">🎒 <span class="pack-label">Mochila</span></button>
-  <button class="icon-btn" id="voiceBtn" aria-pressed="false" aria-label="Voz que lê a história e os avisos" title="Voz narradora">🗣</button>
-  <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Som ligado ou desligado" title="Som">♪</button>
-  <button class="icon-btn" id="restartBtn" aria-label="Reiniciar entrega" title="Reiniciar">↺</button>
+  <button class="icon-btn" id="packBtn" aria-label="Abrir mochila: carga e itens"><svg class="ic3d" aria-hidden="true"><use href="#ic-mochila"/></svg><span class="pack-label">Mochila</span></button>
+  <button class="icon-btn" id="voiceBtn" aria-pressed="false" aria-label="Voz que lê a história e os avisos" title="Voz narradora"><svg class="ic3d" aria-hidden="true"><use href="#ic-voz"/></svg></button>
+  <button class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Som ligado ou desligado" title="Som"><svg class="ic3d" aria-hidden="true"><use href="#ic-som"/></svg></button>
+  <button class="icon-btn" id="restartBtn" aria-label="Reiniciar entrega" title="Reiniciar"><svg class="ic3d" aria-hidden="true"><use href="#ic-restart"/></svg></button>
 </div>
 
 <div class="hud" id="balance" aria-hidden="true">
@@ -270,13 +419,13 @@
 
 <div class="hud" id="buttons">
   <div class="btn-row">
-    <button class="ctl-btn" id="walkBtn" aria-pressed="false">▶ Andar</button>
+    <button class="ctl-btn" id="walkBtn" aria-pressed="false"><svg class="ic3d" aria-hidden="true"><use href="#ic-play"/></svg>Andar</button>
     <button class="ctl-btn" id="runBtn" aria-pressed="false">Correr</button>
     <button class="ctl-btn" id="crouchBtn" aria-pressed="false">Agachar</button>
   </div>
   <div class="btn-row">
-    <button class="ctl-btn balance-btn" id="balLeft" aria-label="Segurar a carga para a esquerda">◀</button>
-    <button class="ctl-btn balance-btn" id="balRight" aria-label="Segurar a carga para a direita">▶</button>
+    <button class="ctl-btn balance-btn" id="balLeft" aria-label="Segurar a carga para a esquerda"><svg class="ic3d" aria-hidden="true"><use href="#ic-chevL"/></svg></button>
+    <button class="ctl-btn balance-btn" id="balRight" aria-label="Segurar a carga para a direita"><svg class="ic3d" aria-hidden="true"><use href="#ic-chevR"/></svg></button>
   </div>
 </div>
 
@@ -303,7 +452,7 @@
       </div>
       <button class="menu-opt selected" id="startBtn">Começar</button>
       <button class="menu-opt" id="hearStoryBtn">Ouvir a história</button>
-      <p class="menu-hint">Joystick anda · arraste gira a câmera · ◀ ▶ segura a carga</p>
+      <p class="menu-hint">Joystick anda · arraste gira a câmera · <svg class="ic3d" aria-hidden="true"><use href="#ic-chevL"/></svg><svg class="ic3d" aria-hidden="true"><use href="#ic-chevR"/></svg> segura a carga</p>
     </nav>
   </div>
 </div>
@@ -316,7 +465,7 @@
     <p class="story-quote" id="chapterQuote"></p>
     <div id="chapterCargo"></div>
     <button class="big-btn" id="acceptBtn">Aceitar a entrega</button>
-    <button class="ghost-btn" id="hearChapterBtn">🗣 Ouvir este capítulo</button>
+    <button class="ghost-btn" id="hearChapterBtn"><svg class="ic3d" aria-hidden="true"><use href="#ic-voz"/></svg>Ouvir este capítulo</button>
   </div>
 </div>
 
@@ -347,10 +496,10 @@
         <div class="row"><span>Capítulo</span><b id="packChapter">—</b></div>
         <div class="row"><span>Destino</span><b id="packDest">—</b></div>
         <div class="row"><span>Fôlego</span><b id="invStamina">100%</b></div>
-        <div class="row"><span>♥ Curtidas</span><b id="packLikes">0</b></div>
+        <div class="row"><span><svg class="ic3d" aria-hidden="true"><use href="#ic-heart"/></svg>Curtidas</span><b id="packLikes">0</b></div>
         <div class="row"><span>Tempo · Quedas</span><b><span id="packTime">0:00</span> · <span id="packFalls">0</span></b></div>
       </div>
-      <div class="inv-hint">↔ arraste pra rodar o personagem</div>
+      <div class="inv-hint"><svg class="ic3d" aria-hidden="true"><use href="#ic-rotate"/></svg>arraste pra rodar o personagem</div>
     </section>
   </div>
 </div>
@@ -455,7 +604,7 @@ $("hearStoryBtn").addEventListener("click",function(){
   if(boot.ready)return;
   boot.voice=true;
   $("voiceBtn").setAttribute("aria-pressed","true");
-  speakEarly("D\u00e2 V\u00e9li. A chuva isolou os abrigos. Voc\u00ea \u00e9 "+boot.applyName(true)+". Cinco entregas a p\u00e9 pelo vale para religar o sul e o norte. Siga o apito no fone, segure a carga com os bot\u00f5es de equil\u00edbrio e agache quando o scanner clicar r\u00e1pido.");
+  speakEarly("D\u00e2 V\u00e9li. A chuva isolou os abrigos. Voc\u00ea \u00e9 "+boot.applyName(true)+". Cinco entregas a p\u00e9 pelo vale para religar o sul e o norte. Siga o apito no fone, segure a carga com os bot\u00f5es de equil\u00edbrio e agache quando a antena do radar apitar e apontar o monstro.");
 });
 /* faixa de selecao do menu principal */
 (function(){
@@ -562,11 +711,11 @@ renderer.shadowMap.autoUpdate=false;
 renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.18;
+renderer.toneMappingExposure=1.08;
 container.appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0xb4c0c1,0.0031);
+scene.fog=new THREE.FogExp2(0x54748c,0.0032);
 var camera=new THREE.PerspectiveCamera(56,window.innerWidth/window.innerHeight,0.1,900);
 
 /* sky dome */
@@ -574,7 +723,7 @@ var sky=new THREE.Mesh(
   new THREE.SphereGeometry(760,24,14),
   new THREE.ShaderMaterial({
     side:THREE.BackSide,fog:false,depthWrite:false,
-    uniforms:{top:{value:new THREE.Color(0x87a3ae)},mid:{value:new THREE.Color(0xb9c6c7)},bot:{value:new THREE.Color(0xd2d9d4)}},
+    uniforms:{top:{value:new THREE.Color(0x1d3a52)},mid:{value:new THREE.Color(0x466a86)},bot:{value:new THREE.Color(0x7d9cae)}},
     vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
     fragmentShader:"uniform vec3 top;uniform vec3 mid;uniform vec3 bot;varying vec3 vP;"+
       "void main(){float t=normalize(vP).y;vec3 c=t>0.12?mix(mid,top,smoothstep(0.12,0.65,t)):mix(bot,mid,smoothstep(-0.08,0.12,t));gl_FragColor=vec4(c,1.0);}"
@@ -582,8 +731,8 @@ var sky=new THREE.Mesh(
 );
 scene.add(sky);
 
-var hemi=new THREE.HemisphereLight(0xd6e2e6,0x4c5a42,1.15);scene.add(hemi);
-var sun=new THREE.DirectionalLight(0xfff1dc,2.0);
+var hemi=new THREE.HemisphereLight(0xc4dfee,0x22303a,1.05);scene.add(hemi);
+var sun=new THREE.DirectionalLight(0xdcefff,1.8);
 sun.castShadow=true;
 sun.shadow.mapSize.set(768,768);
 sun.shadow.camera.left=-55;sun.shadow.camera.right=55;
@@ -1159,10 +1308,10 @@ function signBoard(x,z,text,color,scale){
 (function buildSigns(){
   var defs=[
     {x:3,z:84,msg:"Você consegue, entregador!",who:"Placa"},
-    {x:-3,z:44,msg:"Ladeira: segure a carga ◀ ▶",who:"Placa"},
+    {x:-3,z:44,msg:"Ladeira: segure a carga para os lados",who:"Placa"},
     {x:11,z:16,msg:"Ponte segura. Rio, nem tanto.",who:"Placa"},
     {x:10,z:-16,msg:"Chuva forte à frente. Corre!",who:"Placa"},
-    {x:4,z:-56,msg:"Se ouvir cliques, agache.",who:"Placa"},
+    {x:4,z:-56,msg:"Se a antena apitar, agache.",who:"Placa"},
     {x:27,z:-88,msg:"Falta pouco. Não desiste!",who:"Placa"}
   ];
   defs.forEach(function(d){
@@ -1184,10 +1333,10 @@ function signBoard(x,z,text,color,scale){
     var core;
     if(d.type==="energy"){
       core=new THREE.Mesh(new THREE.CylinderGeometry(0.21,0.21,0.62,14),
-        new THREE.MeshStandardMaterial({map:cargoTexture("⚡","#c25e2e","#f2f2f2"),roughness:0.4,metalness:0.4,emissive:0x662200,emissiveIntensity:0.7}));
+        new THREE.MeshStandardMaterial({map:cargoTexture("BATERIA","#c25e2e","#f2f2f2"),roughness:0.4,metalness:0.4,emissive:0x662200,emissiveIntensity:0.7}));
     }else if(d.type==="repair"){
       core=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.55,0.55),
-        new THREE.MeshStandardMaterial({map:cargoTexture("+","#2e7e8c","#f2f2f2"),roughness:0.5,emissive:0x0a3a44,emissiveIntensity:0.9}));
+        new THREE.MeshStandardMaterial({map:cargoTexture("+","#2e7e8c","#f2f2f2"),roughness:0.5,emissive:0x0a3a44,emissiveIntensity:1.25}));
     }else{
       core=new THREE.Mesh(new THREE.BoxGeometry(0.72,0.55,0.55),
         new THREE.MeshStandardMaterial({map:cargoTexture("PERDIDA","#7a6a52","#e8762c"),roughness:0.8}));
@@ -1286,8 +1435,10 @@ function cargoTexture(label,base,stripe){
   var bx=68;g.fillStyle="#14181c";
   while(bx<186){var bw=2+Math.random()*5;if(Math.random()>0.35)g.fillRect(bx,158,bw,16);bx+=bw+2;}
   /* this-side-up arrows */
-  g.fillStyle="rgba(255,255,255,0.92)";g.font="700 30px sans-serif";
-  g.fillText("⇧ ⇧",128,212);
+  g.fillStyle="rgba(255,255,255,0.92)";
+  [104,140].forEach(function(ax){
+    g.beginPath();g.moveTo(ax,190);g.lineTo(ax+12,206);g.lineTo(ax+5,206);g.lineTo(ax+5,218);g.lineTo(ax-5,218);g.lineTo(ax-5,206);g.lineTo(ax-12,206);g.closePath();g.fill();
+  });
   var t=new THREE.CanvasTexture(c);
   t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;
   cargoTexCache[cacheKey]=t;
@@ -1438,7 +1589,7 @@ function buildLeg(side){
 }
 var legL=buildLeg(-1),legR=buildLeg(1);
 /* cargo rack + stack */
-var cargoG=new THREE.Group();cargoG.position.set(0,0.18,-0.34);torsoG.add(cargoG);
+var cargoG=new THREE.Group();cargoG.position.set(0,0.18,-0.34);cargoG.visible=false;torsoG.add(cargoG); /* sem pilha fixa: costas so com itens reais do inventario */
 var rackMat=new THREE.MeshStandardMaterial({color:0x2a3138,roughness:0.45,metalness:0.7});
 [-0.24,0.24].forEach(function(px){
   var rail=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.9,7),rackMat);
@@ -1466,19 +1617,25 @@ var cargoBoxes=[];
     y+=d.h+0.015;
   });
 })();
-/* shoulder scanner (odradek-like) */
-var scanner=new THREE.Group();scanner.position.set(-0.3,0.62,-0.05);torsoG.add(scanner);
-var scanArm=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.34,6),rackMat);
-scanArm.rotation.z=0.9;scanArm.position.x=-0.13;scanner.add(scanArm);
-var scanHead=new THREE.Group();scanHead.position.set(-0.28,0.1,0);scanner.add(scanHead);
-for(var si=0;si<3;si++){
-  var fin=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.3,0.09),suitDark);
-  var holder=new THREE.Group();holder.rotation.z=(si/3)*Math.PI*2;
-  fin.position.y=0.17;fin.castShadow=true;holder.add(fin);scanHead.add(holder);
-}
-var scanEye=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),
-  new THREE.MeshStandardMaterial({color:0x111,emissive:0x37d6e8,emissiveIntensity:3}));
-scanHead.add(scanEye);
+/* antena/radar no personagem: aponta a direcao dos monstros (visual + som posicionado) */
+var radarAntenna=new THREE.Group();radarAntenna.position.set(-0.34,0.52,-0.16);torsoG.add(radarAntenna);
+var radarBase=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.2,0.1),suitDark);radarBase.castShadow=true;radarAntenna.add(radarBase);
+var radarMast=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.024,0.62,7),rackMat);
+radarMast.position.y=0.38;radarMast.castShadow=true;radarAntenna.add(radarMast);
+[-0.09,0.09].forEach(function(x){var bar=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,0.2,6),rackMat);bar.rotation.z=Math.PI/2;bar.position.set(x*0.55,0.52,0);radarAntenna.add(bar);});
+var radarHead=new THREE.Group();radarHead.position.y=0.72;radarAntenna.add(radarHead);
+var radarDish=new THREE.Mesh(new THREE.SphereGeometry(0.17,18,10,0,Math.PI*2,0,Math.PI*0.42),
+  new THREE.MeshStandardMaterial({color:0x9fc6d4,roughness:0.35,metalness:0.55,side:THREE.DoubleSide}));
+radarDish.rotation.x=Math.PI/2;radarDish.position.z=0.03;radarDish.castShadow=true;radarHead.add(radarDish);
+var radarPointer=new THREE.Mesh(new THREE.ConeGeometry(0.045,0.2,10),
+  new THREE.MeshStandardMaterial({color:0x37d6e8,emissive:0x1293ad,emissiveIntensity:1.6,roughness:0.4}));
+radarPointer.rotation.x=Math.PI/2;radarPointer.position.z=0.2;radarHead.add(radarPointer);
+var radarRing=new THREE.Mesh(new THREE.TorusGeometry(0.19,0.012,8,36),
+  new THREE.MeshStandardMaterial({color:0x37d6e8,emissive:0x0f7f9c,emissiveIntensity:1.1,roughness:0.4}));
+radarRing.rotation.x=Math.PI/2;radarHead.add(radarRing);
+var radarTip=new THREE.Mesh(new THREE.SphereGeometry(0.04,12,10),
+  new THREE.MeshStandardMaterial({color:0x111111,emissive:0x37d6e8,emissiveIntensity:2.4}));
+radarTip.position.y=0.1;radarHead.add(radarTip);
 
 
 
@@ -1498,14 +1655,40 @@ var invGear={};
   [-0.07,0.07].forEach(function(x){var eye=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),new THREE.MeshStandardMaterial({color:0x111,emissive:0x37d6e8,emissiveIntensity:1.6}));eye.position.set(x,0.03,0.145);mask.add(eye);});
   var filter=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.065,0.09,12),mat(0xe8762c,0.6));filter.rotation.x=Math.PI/2;filter.position.set(0,-0.08,0.16);mask.add(filter);
   mask.position.set(0,0.13,0.015);headG.add(mask);invGear.mascara=mask;
-  function sideBox(color,x,y,z,w,h,d){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,0.75));b.position.set(x,y,z);b.castShadow=true;torsoG.add(b);return b;}
-  invGear.cura=sideBox(0xf2f2f2,-0.36,0.34,0.02,0.2,0.26,0.14);
+  function sideBox(color,x,y,z,w,h,d,tex){var m=tex?new THREE.MeshStandardMaterial({map:cargoTexture(tex[0],tex[1],tex[2]),roughness:0.78}):mat(color,0.75);var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=true;torsoG.add(b);return b;}
+  invGear.cura=sideBox(0xf2f2f2,-0.36,0.34,0.02,0.2,0.26,0.14,["CURA","#eef2f2","#c1272d"]);
   invGear.cantil=sideBox(0x37a6b8,0.36,0.08,0.14,0.15,0.3,0.15);
   invGear.ferramenta=sideBox(0x8a5a34,-0.38,0.02,-0.12,0.16,0.42,0.16);
-  invGear.perdida=sideBox(0x7a6a52,0,1.72,-0.34,0.62,0.42,0.46);
-  invGear.encomenda=sideBox(0xe8762c,0.42,0.42,-0.3,0.34,0.42,0.34);
+  invGear.perdida=sideBox(0x7a6a52,0,0.52,-0.4,0.62,0.48,0.42,["PERDIDA","#8a7554","#e8762c"]);
+  invGear.encomenda=sideBox(0xe8762c,0,0.52,-0.38,0.5,0.44,0.4,["ENCOMENDA","#2e7e72","#e8762c"]);
   Object.keys(invGear).forEach(function(k){invGear[k].visible=false;});
 })();
+/* tela separada do inventario: cinza escuro azul tecnologia, personagem em pe fora do gameplay */
+var invScene=new THREE.Scene();
+invScene.background=new THREE.Color(0x0b1826);invScene.fog=new THREE.Fog(0x0b1826,9,20);
+var invCamera=new THREE.PerspectiveCamera(36,window.innerWidth/window.innerHeight,0.1,60);
+invCamera.position.set(2.6,1.75,6.4);
+invCamera.lookAt(0.55,1.25,0);
+invScene.add(new THREE.HemisphereLight(0xcfe8f5,0x162635,1.0));
+var invKey=new THREE.DirectionalLight(0xffffff,2.1);
+invKey.position.set(3.5,6,4.5);invKey.castShadow=true;
+invKey.shadow.mapSize.set(768,768);
+invKey.shadow.camera.left=-3;invKey.shadow.camera.right=3;
+invKey.shadow.camera.top=4;invKey.shadow.camera.bottom=-2;
+invKey.shadow.camera.near=1;invKey.shadow.camera.far=18;
+invKey.shadow.bias=-0.0004;
+invScene.add(invKey);
+var invFill=new THREE.DirectionalLight(0x37d6e8,0.75);invFill.position.set(-4,2.5,3);invScene.add(invFill);
+var invFloor=new THREE.Mesh(new THREE.CircleGeometry(9,40),new THREE.MeshStandardMaterial({color:0x122433,roughness:0.9,metalness:0.12}));
+invFloor.rotation.x=-Math.PI/2;invFloor.position.y=-0.121;invFloor.receiveShadow=true;invScene.add(invFloor);
+var invPodium=new THREE.Mesh(new THREE.CylinderGeometry(1.18,1.3,0.12,40),new THREE.MeshStandardMaterial({color:0x1d364c,roughness:0.55,metalness:0.35}));
+invPodium.position.y=-0.06;invPodium.receiveShadow=true;invScene.add(invPodium);
+var invRing=new THREE.Mesh(new THREE.TorusGeometry(1.2,0.022,8,56),new THREE.MeshStandardMaterial({color:0x37d6e8,emissive:0x1293ad,emissiveIntensity:0.9,roughness:0.4}));
+invRing.rotation.x=Math.PI/2;invRing.position.y=0.005;invScene.add(invRing);
+/* fundo tecnologia: grade azul e aneis atras do personagem */
+var invGrid=new THREE.GridHelper(18,36,0x1f6f8c,0x17364c);invGrid.position.y=-0.115;invGrid.material.transparent=true;invGrid.material.opacity=0.5;invScene.add(invGrid);
+[2.1,2.75].forEach(function(r,i){var halo=new THREE.Mesh(new THREE.TorusGeometry(r,0.018,8,72),new THREE.MeshStandardMaterial({color:0x37d6e8,emissive:0x0f7f9c,emissiveIntensity:1.1,roughness:0.4,transparent:true,opacity:i?0.5:0.8}));halo.position.set(0,1.55,-2.4-i*0.35);invScene.add(halo);});
+var invBackLight=new THREE.PointLight(0x37d6e8,1.1,10);invBackLight.position.set(0,2.6,-2.2);invScene.add(invBackLight);
 
 await stage(92);
 /* ================= Sombras da Chuva ================= */
@@ -1644,7 +1827,7 @@ var CHAPTERS=[
  {title:"Sementes do sul",cargo:"Sementes",weight:52,from:"B",rain:0.95,wind:0.9,shadows:2,fragile:1,
   story:"O norte mandou sementes guardadas desde antes da Chuva. Se chegarem ao sul, na primavera o vale inteiro come. As Sombras já farejaram o caminho.",
   quote:"“Traz que eu planto por nós dois.” — Velha Marta",
-  radioStart:"Marta, do sul. Se o scanner clicar rápido, agacha e prende o fôlego.",
+  radioStart:"Marta, do sul. Se a antena do radar apitar, agacha e prende o fôlego.",
   radioMid:"Isso, {nome}. Semente é promessa. Não deixa a chuva levar.",
   outro:"Marta beijou cada saquinho. “Na primavera você volta pra comer com a gente.”"},
  {title:"A bateria da antena",cargo:"Bateria da antena",weight:78,from:"A",rain:1.05,wind:1.1,shadows:3,fragile:1.15,
@@ -1680,7 +1863,7 @@ function speak(text){
 }
 var radioHideTimer=null;
 function radio(who,text,ms){
-  $("radioWho").textContent="📻 "+who;
+  $("radioWho").textContent=who;
   $("radioText").textContent=text;
   $("radio").classList.add("show");
   speak(who+" diz: "+text);
@@ -1702,7 +1885,7 @@ var G={
   autoWalk:false,running:false,
   fallTimer:0,pingTimer:0,warnTimer:0,stepSide:1,
   rainHeavy:false,wasInRiver:false,toastFlags:{},
-  likes:0,crouching:false,totalTime:0,totalFalls:0,radioMidDone:false,shadowWarned:false,clickTimer:0,
+  likes:0,crouching:false,totalTime:0,totalFalls:0,radioMidDone:false,shadowWarned:false,radarTimer:0,
   camYaw:0,camPitch:0.34,camDist:9.5,lastDrag:-9,menuAngle:0
 };
 function destDist(){return Math.hypot(G.to.x-G.pos.x,G.to.z-G.pos.z);}
@@ -1734,9 +1917,8 @@ function resetDelivery(keepNumber){
   G.cargo=100;G.stamina=100;G.time=0;
   G.autoWalk=false;G.running=false;G.toastFlags={};
   G.weight=ch.weight+(typeof invWeight==="function"?invWeight():0);
-  var boxCount=G.weight>=90?5:G.weight>=70?5:G.weight>=50?4:3;
-  cargoBoxes.forEach(function(b,i){var v=i<boxCount;b.visible=v;if(b.userData.strap)b.userData.strap.visible=v;});
-  cargoG.scale.setScalar(0.92+G.weight/220);
+  cargoG.visible=false; /* nada fixo nas costas, gameplay e inventario */
+  if(typeof invApply==="function")invApply();
   document.querySelector("#objective .obj-main").textContent=G.to===TERM_B?"Terminal do Norte":"Abrigo do Sul";
   $("compassMark").style.color=G.to===TERM_B?"#37d6e8":"#f2a13c";
   /* weather per chapter */
@@ -1745,12 +1927,13 @@ function resetDelivery(keepNumber){
   sun.intensity=2.15-storm*0.45;
   hemi.intensity=1.22-storm*0.18;
   $("walkBtn").classList.remove("on");$("walkBtn").setAttribute("aria-pressed","false");
-  $("walkBtn").firstChild.textContent="▶ Andar";
+  $("walkBtn").innerHTML=iconUse("play")+"Andar";
   $("runBtn").classList.remove("on");$("runBtn").setAttribute("aria-pressed","false");
   updateHUD();
 }
 function showChapter(){
   document.body.classList.remove("playing","pack");
+  if(typeof porter!=="undefined"&&porter.parent!==scene)scene.add(porter);
   $("packOverlay").classList.add("hidden");
   resetDelivery();
   var ch=chapter();
@@ -1759,7 +1942,7 @@ function showChapter(){
   $("menuOverlay").classList.add("hidden");
   $("deliveredOverlay").classList.add("hidden");
   $("chapterOverlay").classList.remove("hidden");
-  $("chapterKicker").textContent="Capítulo "+G.delivery+" de "+CHAPTERS.length+" · "+(G.to===TERM_B?"Abrigo do Sul → Terminal do Norte":"Terminal do Norte → Abrigo do Sul");
+  $("chapterKicker").textContent="Capítulo "+G.delivery+" de "+CHAPTERS.length+" · "+(G.to===TERM_B?"Abrigo do Sul para Terminal do Norte":"Terminal do Norte para Abrigo do Sul");
   $("chapterTitle").textContent=ch.title;
   $("chapterStory").textContent=named(ch.story);
   $("chapterQuote").textContent=named(ch.quote);
@@ -1773,6 +1956,7 @@ function showChapter(){
 function startPlay(){
   document.body.classList.remove("menu","delivered","chapter","pack");
   document.body.classList.add("playing");
+  if(typeof porter!=="undefined"&&porter.parent!==scene)scene.add(porter);
   $("packOverlay").classList.add("hidden");
   $("menuOverlay").classList.add("hidden");
   $("deliveredOverlay").classList.add("hidden");
@@ -1780,13 +1964,14 @@ function startPlay(){
   G.state="playing";
   $("balance").classList.add("show");
   ensureAudio();
-  toast("Siga o ◆ "+(G.to===TERM_B?"azul":"laranja")+" · "+chapter().cargo);
+  toast("Siga a marca "+(G.to===TERM_B?"azul":"laranja")+" · "+chapter().cargo);
   radio(G.to===TERM_B?"Lina":"Marta",named(chapter().radioStart),7600);
   tone(660,0.18,"sine",0.14);setTimeout(function(){tone(990,0.3,"sine",0.14);},150);
 }
 function deliver(){
   G.state="delivered";
   document.body.classList.remove("playing","pack");
+  if(typeof porter!=="undefined"&&porter.parent!==scene)scene.add(porter);
   $("packOverlay").classList.add("hidden");
   $("contextHint").classList.remove("show");
   $("radio").classList.remove("show");
@@ -1827,16 +2012,17 @@ function fall(){
 }
 
 /* ================= mochila / inventário ================= */
+function iconUse(name){return '<svg class="ic3d" aria-hidden="true"><use href="#ic-'+name+'"/></svg>';}
 var INV_CAP=40, INV_SLOTS=12;
 var INV_ITEMS=[
- {id:"escada",icon:"🪜",name:"Escada",kg:6,desc:"Escalar lugares altos"},
- {id:"corda",icon:"🧵",name:"Corda",kg:3,desc:"Descer e amarrar carga"},
- {id:"mascara",icon:"😷",name:"Máscara",kg:1,desc:"Proteção reserva"},
- {id:"cura",icon:"✚",name:"Cura",kg:1,desc:"Kit de emergência"},
- {id:"cantil",icon:"💧",name:"Cantil",kg:2,desc:"Água limpa"},
- {id:"ferramenta",icon:"🔧",name:"Ferramenta",kg:4,desc:"Consertos no caminho"},
- {id:"perdida",icon:"📦",name:"Perdida",kg:8,desc:"Encomenda achada no caminho"},
- {id:"encomenda",icon:"🎁",name:"Encomenda",kg:5,desc:"Entrega extra do banquinho"}
+ {id:"escada",name:"Escada",kg:6,desc:"Escalar lugares altos"},
+ {id:"corda",name:"Corda",kg:3,desc:"Descer e amarrar carga"},
+ {id:"mascara",name:"Máscara",kg:1,desc:"Proteção reserva"},
+ {id:"cura",name:"Cura",kg:1,desc:"Kit de emergência"},
+ {id:"cantil",name:"Cantil",kg:2,desc:"Água limpa"},
+ {id:"ferramenta",name:"Ferramenta",kg:4,desc:"Consertos no caminho"},
+ {id:"perdida",name:"Perdida",kg:8,desc:"Encomenda achada no caminho"},
+ {id:"encomenda",name:"Encomenda",kg:5,desc:"Entrega extra do banquinho"}
 ];
 var invSlots=new Array(INV_SLOTS).fill(null), invSel=-1, invDrag=-1;
 try{
@@ -1849,7 +2035,18 @@ function invSave(){try{localStorage.setItem("thevalley-inv",JSON.stringify(invSl
 function invApply(){
   var w=invWeight();
   G.weight=chapter().weight+w;
+  /* costas so conforme itens reais: sem item, sem mochila/carga;
+     uma caixa so uma (centrada), duas caixas lado a lado; so escada, so escada */
   Object.keys(invGear).forEach(function(k){invGear[k].visible=invSlots.indexOf(k)>=0;});
+  cargoG.visible=false;
+  var hasPerdida=invSlots.indexOf("perdida")>=0,hasEncomenda=invSlots.indexOf("encomenda")>=0;
+  if(hasPerdida&&hasEncomenda){
+    invGear.perdida.position.set(-0.3,0.52,-0.4);
+    invGear.encomenda.position.set(0.32,0.5,-0.38);
+  }else{
+    invGear.perdida.position.set(0,0.52,-0.4);
+    invGear.encomenda.position.set(0,0.52,-0.38);
+  }
   invSave();
 }
 function invRender(){
@@ -1858,7 +2055,7 @@ function invRender(){
     var b=document.createElement("button");
     b.className="inv-slot"+(id?"":" empty")+(invSel===i?" sel":"");
     b.draggable=!!id;b.dataset.slot=i;
-    b.innerHTML=id?'<span class="ic">'+invItem(id).icon+'</span><span class="nm">'+invItem(id).name+'</span><span class="kg">'+invItem(id).kg+' kg</span>':'<span class="ic">·</span><span class="nm">Vazio</span>';
+    b.innerHTML=id?'<span class="ic">'+iconUse(id)+'</span><span class="nm">'+invItem(id).name+'</span><span class="kg">'+invItem(id).kg+' kg</span>':'<span class="ic">'+iconUse("vazio")+'</span><span class="nm">Vazio</span>';
     b.setAttribute("aria-label",id?invItem(id).name+", "+invItem(id).kg+" quilos":"Lugar vazio");
     b.addEventListener("click",function(){invSlotTap(i);});
     b.addEventListener("dragstart",function(){invDrag=i;});
@@ -1868,7 +2065,7 @@ function invRender(){
   });
   INV_ITEMS.filter(function(x){return invSlots.indexOf(x.id)<0;}).forEach(function(x){
     var b=document.createElement("button");b.className="inv-slot";
-    b.innerHTML='<span class="ic">'+x.icon+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg</span>';
+    b.innerHTML='<span class="ic">'+iconUse(x.id)+'</span><span class="nm">'+x.name+'</span><span class="kg">'+x.kg+' kg</span>';
     b.setAttribute("aria-label","Levar "+x.name+", "+x.kg+" quilos. "+x.desc);
     b.addEventListener("click",function(){
       if(invWeight()+x.kg>INV_CAP){toast("Mochila cheia: máximo "+INV_CAP+" kg",true,2200);tone(220,0.18,"square",0.08);return;}
@@ -1910,7 +2107,9 @@ function openPack(){
   if(G.state!=="playing"&&G.state!=="fallen")return;
   G.packReturn=G.state;
   G.state="backpack";
-  G.invYaw=G.heading+2.65;
+  G.invYaw=0.5; /* de frente, em pe, na tela separada */
+  invScene.add(porter);
+  renderer.shadowMap.needsUpdate=true;
   document.body.classList.add("pack");
   invApply();invRender();refreshPack();
   $("packOverlay").classList.remove("hidden");
@@ -1919,7 +2118,9 @@ function openPack(){
 }
 function closePack(){
   if(G.state!=="backpack")return;
+  scene.add(porter);
   G.state=G.packReturn||"playing";
+  renderer.shadowMap.needsUpdate=true;
   document.body.classList.remove("pack");
   $("packOverlay").classList.add("hidden");
   tone(560,0.12,"sine",0.1);
@@ -2014,7 +2215,7 @@ $("walkBtn").addEventListener("click",function(){
   G.autoWalk=!G.autoWalk;
   this.classList.toggle("on",G.autoWalk);
   this.setAttribute("aria-pressed",String(G.autoWalk));
-  this.firstChild.textContent=G.autoWalk?"■ Parar":"▶ Andar";
+  this.innerHTML=G.autoWalk?iconUse("stop")+"Parar":iconUse("play")+"Andar";
   toast(G.autoWalk?"Caminhando":"Parou",false,1400);
 });
 $("runBtn").addEventListener("click",function(){
@@ -2045,7 +2246,7 @@ $("nextBtn").addEventListener("click",function(){
 $("hearStoryBtn").addEventListener("click",function(){
   if(!boot.ready)return;
   voiceOn=true;$("voiceBtn").setAttribute("aria-pressed","true");
-  speak("Dâ Véli. A chuva isolou os abrigos. Você é "+(boot.applyName?boot.applyName(true):heroName)+". Cinco entregas a pé pelo vale para religar o sul e o norte. Siga o apito no fone, segure a carga com os botões de equilíbrio e agache quando o scanner clicar rápido.");
+  speak("Dâ Véli. A chuva isolou os abrigos. Você é "+(boot.applyName?boot.applyName(true):heroName)+". Cinco entregas a pé pelo vale para religar o sul e o norte. Siga o apito no fone, segure a carga com os botões de equilíbrio e agache quando a antena do radar apitar e apontar o monstro.");
 });
 $("hearChapterBtn").addEventListener("click",function(){
   if(!boot.ready)return;
@@ -2058,7 +2259,7 @@ $("voiceBtn").addEventListener("click",function(){
   this.setAttribute("aria-pressed",String(voiceOn));
   if(voiceOn)speak("Voz ligada. Faltam "+Math.round(destDist())+" metros. Carga em "+Math.round(G.cargo)+" por cento.");
   else if("speechSynthesis" in window)window.speechSynthesis.cancel();
-  toast(voiceOn?"🗣 Voz ligada":"Voz desligada",false,1600);
+  toast(voiceOn?"Voz ligada":"Voz desligada",false,1600);
 });
 $("packBtn").addEventListener("click",openPack);
 $("packCloseBtn").addEventListener("click",closePack);
@@ -2076,6 +2277,7 @@ window.addEventListener("resize",function(){
   lastW=window.innerWidth;lastH=window.innerHeight;
   camera.aspect=lastW/lastH;
   camera.updateProjectionMatrix();
+  if(typeof invCamera!=="undefined"){invCamera.aspect=lastW/lastH;invCamera.updateProjectionMatrix();}
   renderer.setSize(lastW,lastH);
 });
 
@@ -2226,7 +2428,7 @@ function step(dt){
     }
     if(river&&!G.wasInRiver&&!G.toastFlags.river){
       G.toastFlags.river=true;
-      toast("Rio! Use a ponte ou segure ◀ ▶",false,3400);
+      toast("Rio! Use a ponte ou segure a carga para os lados",false,3400);
     }
     G.wasInRiver=river;
     if(destDist()<34&&!G.toastFlags.near){
@@ -2257,7 +2459,7 @@ function step(dt){
     shelters.forEach(function(s){
       var d=Math.hypot(s.x-G.pos.x,s.z-G.pos.z);
       if(d<6){
-        hint="🏠 "+s.name+" — descansando";
+        hint=s.name+" — descansando";
         if(!s.visited){
           s.visited=true;G.likes+=8;
           radio(s.name,"Chuva não corrói aqui. Descansa, "+(boot.heroName||heroName)+".",5600);
@@ -2269,19 +2471,19 @@ function step(dt){
       if(Math.hypot(p.x-G.pos.x,p.z-G.pos.z)<2.4){
         p.taken=true;p.group.visible=false;
         burst(p.x,p.baseY+0.4,p.z,22,3,3.2);
-        if(p.type==="energy"){G.stamina=100;toast("⚡ Fôlego cheio!",false,2400);tone(880,0.2,"triangle",0.16,0,1320);}
-        else if(p.type==="repair"){G.cargo=Math.min(100,G.cargo+14);toast("✚ Carga +14%",false,2400);tone(740,0.25,"sine",0.15,0,1100);}
-        else{G.likes+=25;toast("📦 Carga perdida recuperada!",false,2800);tone(659,0.2,"sine",0.15);setTimeout(function(){tone(988,0.35,"sine",0.15);},130);}
+        if(p.type==="energy"){G.stamina=100;toast("Fôlego cheio!",false,2400);tone(880,0.2,"triangle",0.16,0,1320);}
+        else if(p.type==="repair"){G.cargo=Math.min(100,G.cargo+14);toast("Carga +14%",false,2400);tone(740,0.25,"sine",0.15,0,1100);}
+        else{G.likes+=25;toast("Carga perdida recuperada!",false,2800);tone(659,0.2,"sine",0.15);setTimeout(function(){tone(988,0.35,"sine",0.15);},130);}
         updateHUD();
       }
     });
     /* --- Sombras da Chuva --- */
-    var nearestShadow=1e9;
+    var nearestShadow=1e9,nearestMonsterDx=0,nearestMonsterDz=0;
     shadows.forEach(function(s){
       if(!s.active)return;
       s.cooldown-=dt;
       var dx=G.pos.x-s.x,dz=G.pos.z-s.z,dist=Math.hypot(dx,dz);
-      nearestShadow=Math.min(nearestShadow,dist);
+      if(dist<nearestShadow){nearestShadow=dist;nearestMonsterDx=s.x-G.pos.x;nearestMonsterDz=s.z-G.pos.z;}
       var inZone=G.pos.z<8&&G.pos.z>-92;
       var canHunt=inZone&&s.cooldown<=0;
       s.group.visible=canHunt&&dist<85;
@@ -2291,7 +2493,7 @@ function step(dt){
       }
       if(!G.shadowWarned&&dist<42){
         G.shadowWarned=true;
-        radio("Scanner","Sombra por perto! Agache ou corra.",6200);
+        radio("Radar","Monstro por perto! A antena apontou a direcao. Agache ou corra.",6200);
       }
       var detect=crouching?0.12:G.speed>6.4?1.35:moving?0.85:0.4;
       var chase=2.05*detect*(0.8+chapter().rain*0.25);
@@ -2319,19 +2521,35 @@ function step(dt){
         speak("A Sombra te pegou!");
         updateHUD();
       }else if(dist<3.4&&crouching){
-        hint="🤫 Ela não te viu…";
+        hint="Ela não te viu…";
       }
     });
-    /* scanner clicks: faster = closer (guia pelo som) */
-    if(nearestShadow<46){
-      G.clickTimer-=dt;
-      if(G.clickTimer<=0){
-        G.clickTimer=clamp(nearestShadow/46,0.09,0.85);
-        tone(2100,0.045,"square",clamp(0.14-nearestShadow*0.0022,0.03,0.14),0);
-        scanEye.material.emissive.setHex(0xffb84d);
+    /* radar: antena aponta o monstro mais perto; apito suave posicionado (pan = direcao) */
+    if(nearestShadow<55){
+      var monsterBearing=Math.atan2(nearestMonsterDx,nearestMonsterDz);
+      var radarRel=monsterBearing-G.heading;
+      while(radarRel>Math.PI)radarRel-=Math.PI*2;
+      while(radarRel<-Math.PI)radarRel+=Math.PI*2;
+      radarHead.rotation.y=radarRel;
+      var danger=1-clamp(nearestShadow/55,0,1);
+      radarTip.material.emissive.setHex(nearestShadow<16?0xff5a3c:0xffb84d);
+      radarTip.material.emissiveIntensity=2+danger*2.4+Math.sin(elapsed*(5+danger*9))*0.9;
+      radarPointer.material.emissive.setHex(nearestShadow<16?0xff5a3c:0xffb84d);
+      G.radarTimer-=dt;
+      if(G.radarTimer<=0){
+        G.radarTimer=clamp(nearestShadow/38,0.38,1.35);
+        var radarPanRel=G.camYaw-monsterBearing;
+        while(radarPanRel>Math.PI)radarPanRel-=Math.PI*2;
+        while(radarPanRel<-Math.PI)radarPanRel+=Math.PI*2;
+        tone(1480,0.09,"sine",clamp(0.13-nearestShadow*0.0016,0.035,0.13),Math.sin(radarPanRel));
       }
-    }else scanEye.material.emissive.setHex(0x37d6e8);
-    if(crouching&&!hint)hint="🤫 Agachado";
+    }else{
+      radarHead.rotation.y=Math.sin(elapsed*0.8)*0.85;
+      radarTip.material.emissive.setHex(0x37d6e8);
+      radarTip.material.emissiveIntensity=1.8+Math.sin(elapsed*3)*0.7;
+      radarPointer.material.emissive.setHex(0x1293ad);
+    }
+    if(crouching&&!hint)hint="Agachado";
     var hintEl=$("contextHint");
     if(hint){hintEl.textContent=hint;hintEl.classList.add("show");}
     else hintEl.classList.remove("show");
@@ -2341,47 +2559,53 @@ function step(dt){
     G.fallTimer-=dt;
     if(G.fallTimer<=0){
       G.state="playing";G.lean=0;G.leanVel=0;
-      toast("Levantou. Segure a carga com ◀ ▶ nas ladeiras",false,2600);
+      toast("Levantou. Segure a carga para os lados nas ladeiras",false,2600);
     }
   }
 
   /* --- porter transform + animation --- */
   groundY=groundHeightAt(G.pos.x,G.pos.z);
   var bob=Math.abs(Math.sin(G.walkPhase))*0.07*clamp(G.speed/5,0,1.4);
-  porter.position.set(G.pos.x,groundY+bob,G.pos.z);
-  porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
-  var fallTilt=G.state==="fallen"?-1.32:0;
-  body.rotation.x=lerp(body.rotation.x,fallTilt+clamp(G.speed*0.016,0,0.14),1-Math.exp(-dt*7));
-  body.rotation.z=lerp(body.rotation.z,-clamp(G.lean,-1.15,1.15)*0.52,1-Math.exp(-dt*9));
-  body.position.y=G.state==="fallen"?0.32:0;
-  hips.position.y=lerp(hips.position.y,crouching?0.62:0.98,1-Math.exp(-dt*8));
-  torsoG.rotation.x=lerp(torsoG.rotation.x,crouching?0.42:0,1-Math.exp(-dt*8));
-  var swing=Math.sin(G.walkPhase)*clamp(G.speed/5.2,0,1.25)*0.72;
+  if(G.state==="backpack"){
+    porter.position.set(0.55,0,0);
+    porter.rotation.y=G.invYaw||0;
+  }else{
+    porter.position.set(G.pos.x,groundY+bob,G.pos.z);
+    porter.rotation.y=G.heading;
+  }
+  var inPack=G.state==="backpack";
+  var fallTilt=G.state==="fallen"&&!inPack?-1.32:0;
+  body.rotation.x=lerp(body.rotation.x,inPack?0:fallTilt+clamp(G.speed*0.016,0,0.14),1-Math.exp(-dt*7));
+  body.rotation.z=lerp(body.rotation.z,inPack?0:-clamp(G.lean,-1.15,1.15)*0.52,1-Math.exp(-dt*9));
+  body.position.y=G.state==="fallen"&&!inPack?0.32:0;
+  hips.position.y=lerp(hips.position.y,crouching&&!inPack?0.62:0.98,1-Math.exp(-dt*8));
+  torsoG.rotation.x=lerp(torsoG.rotation.x,crouching&&!inPack?0.42:0,1-Math.exp(-dt*8));
+  var swing=inPack?0:Math.sin(G.walkPhase)*clamp(G.speed/5.2,0,1.25)*0.72;
   legL.hip.rotation.x=swing;legR.hip.rotation.x=-swing;
-  legL.knee.rotation.x=Math.max(0,-Math.cos(G.walkPhase))*clamp(G.speed/5.2,0,1.25)*0.85;
-  legR.knee.rotation.x=Math.max(0,Math.cos(G.walkPhase))*clamp(G.speed/5.2,0,1.25)*0.85;
-  var armSwing=clamp(G.speed/5.2,0,1.25)*0.55;
-  var balanceRaise=clamp(Math.abs(G.lean),0,1)*1.15;
+  legL.knee.rotation.x=inPack?0:Math.max(0,-Math.cos(G.walkPhase))*clamp(G.speed/5.2,0,1.25)*0.85;
+  legR.knee.rotation.x=inPack?0:Math.max(0,Math.cos(G.walkPhase))*clamp(G.speed/5.2,0,1.25)*0.85;
+  var balanceRaise=inPack?0:clamp(Math.abs(G.lean),0,1)*1.15;
   armL.sh.rotation.x=-swing*0.8;armR.sh.rotation.x=swing*0.8;
   armL.sh.rotation.z=-(0.14+balanceRaise*(G.lean<0?1:0.35));
   armR.sh.rotation.z=(0.14+balanceRaise*(G.lean>0?1:0.35));
-  armL.el.rotation.x=-0.35-balanceRaise*0.4;
-  armR.el.rotation.x=-0.35-balanceRaise*0.4;
-  torsoG.rotation.y=Math.sin(G.walkPhase)*0.07*clamp(G.speed/5,0,1.2);
-  headG.rotation.z=clamp(G.lean,-1,1)*0.3;
+  armL.el.rotation.x=inPack?-0.12:-0.35-balanceRaise*0.4;
+  armR.el.rotation.x=inPack?-0.12:-0.35-balanceRaise*0.4;
+  torsoG.rotation.y=inPack?0:Math.sin(G.walkPhase)*0.07*clamp(G.speed/5,0,1.2);
+  headG.rotation.z=inPack?0:clamp(G.lean,-1,1)*0.3;
   headG.rotation.x=0.08+Math.sin(elapsed*0.8)*0.02;
   /* cargo sway lags behind lean */
   cargoG.rotation.z=lerp(cargoG.rotation.z,-clamp(G.lean,-1.15,1.15)*0.34+Math.sin(G.walkPhase)*0.03*clamp(G.speed/5,0,1.3),1-Math.exp(-dt*4.5));
   cargoG.rotation.x=Math.sin(G.walkPhase*2)*0.02*clamp(G.speed/5,0,1.3);
-  scanHead.rotation.z+=dt*(1.2+clamp(Math.abs(G.lean),0,1)*5);
-  scanEye.material.emissiveIntensity=2.2+Math.sin(elapsed*6)*1.2;
+  if(G.state!=="playing"){radarHead.rotation.y=Math.sin(elapsed*0.8)*0.85;radarTip.material.emissiveIntensity=1.8+Math.sin(elapsed*3)*0.7;}
 
   /* --- camera --- */
   if(G.state==="backpack"){
-    var bx=G.pos.x+Math.sin(G.heading+0.65)*7.6,bz=G.pos.z+Math.cos(G.heading+0.65)*7.6;
-    var by=Math.max(groundY+3.0,terrainH(bx,bz)+1.8);
-    camera.position.lerp(camTarget.set(bx,by,bz),1-Math.exp(-dt*6));
-    camera.setViewOffset(window.innerWidth,window.innerHeight,-window.innerWidth*0.24,0,window.innerWidth,window.innerHeight);camera.lookAt(G.pos.x,groundY+1.45,G.pos.z);
+    /* camera da tela separada: personagem em pe na frente, fora do gameplay */
+    invCamera.aspect=window.innerWidth/window.innerHeight;
+    invCamera.updateProjectionMatrix();
+    invCamera.position.set(2.6,1.75,6.4);
+    invCamera.setViewOffset(window.innerWidth,window.innerHeight,-window.innerWidth*0.23,0,window.innerWidth,window.innerHeight);
+    invCamera.lookAt(0.55,1.28,0);
   }else if(G.state==="menu"||G.state==="chapter"){camera.clearViewOffset();
     var sway=Math.sin(elapsed*0.16)*0.42;
     var back=G.heading+Math.PI+sway;
@@ -2478,12 +2702,13 @@ function frame(now){
   try{
     var dt=Math.min(clock.getDelta(),0.05);
     step(dt);
-    renderer.render(scene,camera);
+    if(G.state==="backpack")renderer.render(invScene,invCamera);
+    else renderer.render(scene,camera);
   }catch(err){
     var b=$("errBox");b.style.display="block";b.textContent="Erro: "+err.message;
   }
 }
-window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,invSlots:invSlots};
+window.__theValley={G:G,openPack:openPack,closePack:closePack,startPlay:startPlay,invSlots:invSlots,invGear:invGear,cargoG:cargoG,porter:porter,scene:scene,invScene:invScene,invApply:invApply,radarAntenna:radarAntenna,radarHead:radarHead,radarTip:radarTip};
 resetDelivery();
 porter.position.set(G.pos.x,terrainH(G.pos.x,G.pos.z),G.pos.z);
 porter.rotation.y=G.state==="backpack"?(G.invYaw||G.heading):G.heading;
