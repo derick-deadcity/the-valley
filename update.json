@@ -1,7 +1,7 @@
 {
-  "version": 5,
-  "versionName": "5.0",
+  "version": 6,
+  "versionName": "6.0",
   "url": "index.html",
-  "sha256": "e93731286bb43d4793ce783e1732bd70f8d5ec8e96afea0cd5e3d565aa678d72",
-  "notes": "The Valley versao 5: jogo travado so deitado, dos dois lados, nunca em pe."
+  "sha256": "ce89bbc858a14dadeddf1702e1e0da81fe453603f2cf88384384f455193b6d3c",
+  "notes": "The Valley versao 6: menu novo com o vale ao fundo, titulo no topo e opcoes na esquerda, sem capa no menu."
 }
